@@ -1,0 +1,1464 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>RateWise – Easy Construction Rate Analysis</title>
+    <meta
+      name="claude:search"
+      content="RateWise is a simple construction estimating tool in three steps: check material and labour rates, calculate the rate of a work item like PCC, RCC or plastering, and see a total project estimate. Clean white cards with an orange accent."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <style>
+      :root {
+        --bg: #f3f5f8;
+        --sf: #fff;
+        --tx: #18202e;
+        --mu: #667085;
+        --bd: #dfe3ea;
+        --ac: #e8730c;
+        --ok: #13795b;
+        --bad: #c0392b;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0f1520;
+          --sf: #182131;
+          --tx: #e8ecf3;
+          --mu: #9aa6b8;
+          --bd: #2a3649;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #0f1520;
+        --sf: #182131;
+        --tx: #e8ecf3;
+        --mu: #9aa6b8;
+        --bd: #2a3649;
+        color-scheme: dark;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          17px/1.55 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background: var(--bg);
+        color: var(--tx);
+      }
+      #app {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 16px;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0;
+      }
+      h1 b {
+        color: var(--ac);
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .tabs {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 14px;
+      }
+      .tabs button {
+        flex: 1;
+        padding: 12px 6px;
+        font-weight: 600;
+      }
+      .tabs .on {
+        background: var(--ac);
+        color: #fff;
+        border-color: var(--ac);
+      }
+      .card {
+        background: var(--sf);
+        border: 1px solid var(--bd);
+        border-radius: 10px;
+        padding: 16px;
+        margin-bottom: 14px;
+      }
+      .tw {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        padding: 11px 10px;
+        border-bottom: 1px solid var(--bd);
+        text-align: left;
+        font-size: 16px;
+      }
+      th {
+        font-size: 13px;
+        color: var(--mu);
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      td.n,
+      th.n {
+        white-space: nowrap;
+      }
+      .n {
+        text-align: right;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        font-size: 16px;
+        color: var(--tx);
+        background: var(--sf);
+        border: 1px solid var(--bd);
+        border-radius: 8px;
+        padding: 10px 13px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button.p {
+        background: var(--ac);
+        border-color: var(--ac);
+        color: #fff;
+        font-weight: 600;
+      }
+      button.d {
+        color: var(--bad);
+      }
+      input.r {
+        width: 110px;
+        text-align: right;
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        margin-bottom: 10px;
+      }
+      .f {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--mu);
+      }
+      .mu {
+        color: var(--mu);
+        font-size: 14px;
+      }
+      .err {
+        color: var(--bad);
+        font-weight: 600;
+      }
+      .tot td {
+        font-weight: 800;
+        font-size: 22px;
+        background: var(--bg);
+      }
+      .tot td.n {
+        color: var(--ac);
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+        margin: 12px 0;
+      }
+      .stat {
+        border: 1px solid var(--bd);
+        border-radius: 10px;
+        padding: 12px 14px;
+        background: var(--bg);
+      }
+      .stat span {
+        display: block;
+        font-size: 14px;
+        color: var(--mu);
+        font-weight: 600;
+      }
+      .stat b {
+        display: block;
+        font-size: 30px;
+        line-height: 1.2;
+        font-variant-numeric: tabular-nums;
+      }
+      .stat.main {
+        background: var(--ac);
+        border-color: var(--ac);
+      }
+      .stat.main span,
+      .stat.main b {
+        color: #fff;
+      }
+      .stat.sm b {
+        font-size: 20px;
+      }
+      .ok {
+        background: #13795b22;
+        border: 1px solid var(--ok);
+        color: var(--ok);
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+      tr.hl td {
+        background: #e8730c22;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        margin: 10px 0;
+      }
+      .chip {
+        display: inline-block;
+        border: 1px solid var(--bd);
+        border-radius: 16px;
+        padding: 4px 12px;
+        cursor: pointer;
+        margin-right: 6px;
+      }
+      .chip.on {
+        background: var(--ac);
+        color: #fff;
+        border-color: var(--ac);
+      }
+      #toast {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        background: #162033;
+        color: #fff;
+        padding: 12px 16px;
+        border-radius: 8px;
+        max-width: 92%;
+        font-size: 16px;
+        display: none;
+        border-left: 4px solid var(--ac);
+        z-index: 9;
+      }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="toast"></div>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        INR = (n) =>
+          "₹" +
+          (+n).toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          });
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      const TT = { M: "Material", L: "Labour", E: "Equipment", O: "Other" };
+
+      const RT = `cement|Cement|M|bag|300
+metal|Metal|M|Cu.M.|740
+csand|Crush Sand|M|Cu.M.|1060
+brick4|Brick (4 inch)|M|No.|7.5
+brick6|Brick (6 inch)|M|No.|12
+rubble|Rubble|M|Cu.M.|530
+steel|Steel (incl. GST)|M|MT|60000
+block|Lightweight block (640x150x200)|M|No.|77
+lime|Lime|M|Kg|10
+vtile|Vitrified tile 600x600 mm|M|Sq.Ft.|45
+atile|Antiskid ceramic tile 0.3x0.3|M|Sq.Ft.|45
+kota|Kota for tread & riser|M|Sq.Ft.|75
+gran|Granite stone steps|M|Sq.Ft.|150
+grans|Granite skirting|M|R.Mt.|60
+door|Flush door leaf|M|Sq.Ft.|90
+shut|Rolling shutter|M|Sq.Ft.|130
+paver|50 mm paving block (red)|M|Sq.Ft.|27
+psand|Plaster crush sand|M|Cu.M.|1250
+rmix|Readymix plaster|M|bag|250
+rsand|River sand|M|Cu.M.|2100
+dust|Dust|M|Cu.M.|600
+wire|Binding wire|M|Kg|70
+mesh|Chicken mesh|M|Sq.Ft.|2
+chem|Adhesive chemical (blocks)|M|bag|700
+chemg|Adhesive chemical (granite)|M|bag|600
+wpc|Waterproofing chemical|M|Ltr|400
+bb|Brick bat (B.B.)|M|C.Ft.|22
+lami|Laminate|M|No.|1000
+fevi|Fevicol|M|Kg|150
+lip|Lipping|M|R.Ft.|12
+hw|Door hardware set|M|Set|1000
+frame|Frame with ply-laminated|M|No.|800
+gear|Shutter gear|M|Sq.Ft.|30
+paint|Oil paint|M|Sq.Ft.|12
+nosk|Nosing (Kota)|M|Sq.Ft.|42
+nosg|Nosing (Granite)|M|Sq.Ft.|84
+ewcm|EWC pan, flush tank & fittings|M|Set|5200
+wbm|Wash basin & fittings|M|Set|3050
+l_sol|Labour – soling|L|Sq.Ft.|3.5
+l_pcc|Labour – PCC|L|Cu.M.|1600
+l_ftg|Labour – RCC footing|L|Cu.M.|3530
+l_beam|Labour – RCC beam|L|Cu.M.|6000
+l_col|Labour – RCC column|L|Cu.M.|6000
+l_raft|Labour – RCC raft (0.15 m)|L|Cu.M.|4700
+l_wall|Labour – RCC wall (0.15 m)|L|Cu.M.|10600
+l_slab|Labour – RCC slab (0.125 m)|L|Cu.M.|4305
+l_chj|Labour – RCC chajja (0.075 m)|L|Cu.M.|14350
+l_cop|Labour – RCC coping|L|Cu.M.|7000
+l_steel|Labour – reinforcement (nominal)|L|MT|1000
+l_brk|Labour – brick masonry 230 mm|L|Cu.M.|850
+l_brk6|Labour – brick masonry 150 mm|L|Cu.M.|1150
+l_blk|Labour – block masonry|L|Cu.M.|1150
+l_pl|Labour – plastering|L|Sq.Ft.|20
+l_vt|Labour – vitrified tiling|L|Sq.Ft.|20
+l_at|Labour – antiskid floor tiling|L|Sq.Ft.|22
+l_atd|Labour – antiskid dado|L|Sq.Ft.|25
+l_kota|Labour – Kota tread & riser|L|Sq.Ft.|30
+l_gran|Labour – granite steps|L|Sq.Ft.|70
+l_grans|Labour – granite skirting|L|R.Mt.|120
+l_wp|Labour – waterproofing|L|Sq.Ft.|30
+l_wat|Labour – watta|L|Sq.Ft.|3
+l_pav|Labour – paving with compaction|L|Sq.Ft.|12
+l_door|Labour – flush door|L|No.|1000
+ewcl|Labour – EWC fixing|L|Set|1000
+mason|Mason|L|Day|900|1
+helper|Helper|L|Day|600|1
+carp|Carpenter|L|Day|850|1
+elec|Electrician|L|Day|950|1
+plumb|Plumber|L|Day|900|1
+paintr|Painter|L|Day|800|1
+mixer|Concrete mixer|E|Day|1200|1
+jcb|JCB|E|Hour|1500|1
+vib|Concrete vibrator|E|Day|400|1
+scaf|Scaffolding|E|Day|150|1
+crane|Crane|E|Hour|2000|1
+wm100|Water & machinery (PCC)|O|LS|100
+wm200|Water & machinery (RCC)|O|LS|200
+w25|Water|O|LS|25
+w50|Water|O|LS|50
+cur|Curing & water|O|LS|50
+nails|Nails|O|LS|25`;
+      const CAT = RT.split("\n").map((l) => {
+        const [k, n, t, u, v, d] = l.split("|");
+        return { k, n, t, u, v: +v, demo: !!d };
+      });
+      ["M10", "M15", "M20", "M25", "M30", "M35", "M40"].forEach((g) =>
+        CAT.push({
+          k: "rmc" + g,
+          n: "Ready-mix concrete " + g,
+          t: "M",
+          u: "Cu.M.",
+          v: 0,
+          demo: false,
+          rmc: true,
+        }),
+      );
+      const CK = Object.fromEntries(CAT.map((c) => [c.k, c]));
+
+      const dim = [
+          ["L", "Length", "m", 5],
+          ["W", "Width", "m", 4],
+          ["D", "Depth / thickness", "m", 0.5],
+        ],
+        fa = [
+          ["L", "Length", "ft", 20],
+          ["W", "Width", "ft", 15],
+        ],
+        fw = fa.concat([["w", "Wastage", "%", 5]]);
+
+      const GR = ["M10", "M15", "M20", "M25", "M30", "M35", "M40"],
+        WST = 1.05,
+        NOM = { M10: [1, 3, 6], M15: [1, 2, 4], M20: [1, 1.5, 3] },
+        WC = { M25: 0.5, M30: 0.45, M35: 0.42, M40: 0.4 };
+      function mixOf(g) {
+        if (NOM[g]) {
+          const [c, s, a] = NOM[g],
+            t = c + s + a;
+          return {
+            type: "Nominal",
+            ratio: `1 : ${s} : ${a} (by volume)`,
+            kg: ((1.57 * c) / t) * 1440,
+            fa: (1.57 * s) / t,
+            ca: (1.57 * a) / t,
+            wc: null,
+            w: null,
+          };
+        }
+        const wc = WC[g],
+          w = 186,
+          kg = w / wc,
+          Va = 1 - 0.02 - kg / 3150 - w / 1000,
+          p = 0.62 + ((0.5 - wc) / 0.05) * 0.01,
+          fk = Va * (1 - p) * 2650,
+          ck = Va * p * 2700;
+        return {
+          type: "Design",
+          ratio: `1 : ${(fk / kg).toFixed(2)} : ${(ck / kg).toFixed(2)} (by weight)`,
+          kg,
+          fa: fk / 1600,
+          ca: ck / 1500,
+          wc,
+          w,
+        };
+      }
+      const MIX = Object.fromEntries(
+        GR.map((g) => {
+          const m = mixOf(g);
+          return [
+            g,
+            { ...m, c: (m.kg / 50) * WST, m: m.ca * WST, s: m.fa * WST },
+          ];
+        }),
+      );
+      const grade = { id: "g", l: "Concrete grade", o: GR, d: "M25" },
+        own = {
+          id: "own",
+          l: "Cement supplied by",
+          o: ["Contractor", "Owner"],
+        },
+        ctv = {
+          id: "ct",
+          l: "Concrete type",
+          o: ["Normal (site mix)", "Ready-mix (RMC)"],
+        };
+      const rcc = (id, n, lab) => ({
+        id,
+        n,
+        c: "Concrete",
+        u: "Cu.M.",
+        b: 1,
+        oh: 15,
+        f: dim,
+        q: (v) => v.L * v.W * v.D,
+        vars: [grade, ctv, own],
+        own: 1,
+        lines:
+          "cement:$c@ct=Normal;metal:$m@ct=Normal;csand:$s@ct=Normal;rmc:1@ct=Ready-mix;" +
+          lab +
+          ":1;wm200:1@ct=Normal",
+      });
+      const ACT = [
+        {
+          id: "sol",
+          n: "Dry Rubble Soling",
+          c: "Earthwork",
+          u: "Sq.Ft.",
+          b: 100,
+          oh: 15,
+          f: fa,
+          q: (v) => v.L * v.W,
+          lines: "rubble:2.75;l_sol:100",
+        },
+        {
+          ...rcc("pcc", "PCC (plain cement concrete)", "l_pcc"),
+          lines:
+            "cement:$c@ct=Normal;metal:$m@ct=Normal;csand:$s@ct=Normal;rmc:1@ct=Ready-mix;l_pcc:1;wm100:1@ct=Normal",
+          vars: [{ ...grade, d: "M10" }, ctv, own],
+        },
+        rcc("ftg", "RCC Footings", "l_ftg"),
+        rcc("beam", "RCC Beams", "l_beam"),
+        rcc("col", "RCC Columns", "l_col"),
+        rcc("raft", "RCC Raft", "l_raft"),
+        rcc("wall", "RCC Wall", "l_wall"),
+        rcc("slab", "RCC Slab", "l_slab"),
+        rcc("chj", "RCC Chajja", "l_chj"),
+        rcc("cop", "RCC Coping", "l_cop"),
+        {
+          id: "stl",
+          n: "Reinforcement Steel",
+          c: "Concrete",
+          u: "MT",
+          b: 1,
+          oh: 15,
+          f: [["W", "Approved steel weight", "MT", 1]],
+          q: (v) => v.W,
+          lines:
+            "steel:1;l_steel:1;steel:0.04:Wastage 4% of steel;wire:20:Binding wire (20 kg)",
+        },
+        {
+          id: "brk",
+          n: "Brick Masonry",
+          c: "Masonry",
+          u: "Cu.M.",
+          b: 1,
+          oh: 15,
+          f: [
+            ["L", "Wall length", "m", 10],
+            ["H", "Wall height", "m", 3],
+            ["O", "Opening deductions", "Sq.M.", 0],
+          ],
+          q: (v, x) => ((v.L * v.H - v.O) * x.t) / 1000,
+          vars: [{ id: "t", l: "Wall thickness (mm)", o: ["230", "150"] }, own],
+          lines:
+            'brick4:550:Bricks 4" (550 Nos.)@t=230;brick6:350:Bricks 6" (350 Nos.)@t=150;cement:1;csand:0.6;l_brk:1@t=230;l_brk6:1@t=150;w25:1',
+          oh: (x) => (x.t == "230" ? 15 : 20),
+        },
+        {
+          id: "blk",
+          n: "Lightweight Block Masonry",
+          c: "Masonry",
+          u: "Cu.M.",
+          b: 1,
+          oh: 20,
+          f: [
+            ["L", "Wall length", "m", 10],
+            ["H", "Wall height", "m", 3],
+            ["O", "Opening deductions", "Sq.M.", 0],
+          ],
+          q: (v) => (v.L * v.H - v.O) * 0.15,
+          lines: "block:45;chem:1;l_blk:1;w25:1",
+        },
+        {
+          id: "pl",
+          n: "Internal Plastering",
+          c: "Plastering",
+          u: "Sq.Ft.",
+          b: 100,
+          oh: 20,
+          f: fa,
+          q: (v) => v.L * v.W,
+          vars: [{ id: "s", l: "Sand type", o: ["River sand", "Crush sand"] }],
+          lines:
+            "cement:2;rsand:0.5@s=River sand;psand:0.25@s=Crush sand;rmix:2@s=Crush sand;l_pl:100;w50:1;lime:17;mesh:100",
+        },
+        {
+          id: "vt",
+          n: "Vitrified Tiles",
+          c: "Flooring",
+          u: "Sq.Ft.",
+          b: 100,
+          oh: 20,
+          f: fw,
+          q: (v) => v.L * v.W,
+          lines: "vtile:100*;cement:2;csand:0.75;l_vt:100;w50:1",
+        },
+        {
+          id: "at",
+          n: "Antiskid Ceramic Tiles",
+          c: "Flooring",
+          u: "Sq.Ft.",
+          b: 100,
+          oh: 20,
+          f: fw,
+          q: (v) => v.L * v.W,
+          vars: [{ id: "m", l: "Laying", o: ["Floor", "Dado"] }],
+          lines:
+            "atile:100*;cement:2@m=Floor;cement:3@m=Dado;csand:0.75@m=Floor;l_at:100@m=Floor;l_atd:100@m=Dado;w50:1",
+        },
+        {
+          id: "kota",
+          n: "Kota Tread and Riser",
+          c: "Stone Work",
+          u: "Sq.Ft.",
+          b: 100,
+          oh: 20,
+          f: fw,
+          q: (v) => v.L * v.W,
+          lines: "kota:100*;cement:3;l_kota:100;nosk:100",
+        },
+        {
+          id: "gran",
+          n: "Granite Steps",
+          c: "Stone Work",
+          u: "Sq.Ft.",
+          b: 100,
+          oh: 20,
+          f: fw,
+          q: (v) => v.L * v.W,
+          lines: "gran:100*;cement:3;l_gran:100;nosg:100;chemg:1",
+        },
+        {
+          id: "grs",
+          n: "Granite Skirting",
+          c: "Stone Work",
+          u: "R.Mt.",
+          b: 1,
+          oh: 20,
+          f: [["L", "Length", "R.Mt.", 10]],
+          q: (v) => v.L,
+          lines: "grans:1;cement:0.25;l_grans:1",
+        },
+        {
+          id: "wp",
+          n: "Waterproofing (B.B. coba)",
+          c: "Waterproofing",
+          u: "Sq.Ft.",
+          b: 100,
+          oh: 20,
+          f: fa,
+          q: (v) => v.L * v.W,
+          lines:
+            "bb:75;cement:3.5;csand:1.2792:Sand;l_wp:100;l_wat:100;wpc:0.5;cur:1",
+        },
+        {
+          id: "door",
+          n: "Flush Doors",
+          c: "Doors & Shutters",
+          u: "No.",
+          b: 1,
+          oh: 20,
+          f: [["N", "Number of doors (34x80 in)", "No.", 1]],
+          q: (v) => v.N,
+          lines:
+            "door:18.88:Flush door leaf (18.88 Sq.Ft.);lip:35;hw:1;lami:2;fevi:2;nails:1;l_door:1;frame:1",
+        },
+        {
+          id: "rs",
+          n: "Rolling Shutters",
+          c: "Doors & Shutters",
+          u: "Sq.Ft.",
+          b: 1,
+          oh: 20,
+          f: [
+            ["L", "Width", "ft", 10],
+            ["H", "Height", "ft", 8],
+          ],
+          q: (v) => v.L * v.H,
+          lines: "shut:1.4:Shutter incl. 40% add;gear:1;paint:1",
+        },
+        {
+          id: "san",
+          n: "EWC and Wash Basins",
+          c: "Sanitary",
+          u: "Set",
+          b: 1,
+          oh: 20,
+          f: [["N", "Number of sets", "Set", 1]],
+          q: (v) => v.N,
+          vars: [
+            { id: "i", l: "Fixture", o: ["EWC with flush tank", "Wash basin"] },
+          ],
+          lines:
+            "ewcm:1@i=EWC with flush tank;ewcl:1@i=EWC with flush tank;wbm:1@i=Wash basin",
+        },
+        {
+          id: "pav",
+          n: "Paving Blocks",
+          c: "External Works",
+          u: "Sq.Ft.",
+          b: 100,
+          oh: 20,
+          f: fw,
+          q: (v) => v.L * v.W,
+          lines: "paver:100*;dust:0.75;l_pav:100;w25:1",
+        },
+        {
+          id: "trm",
+          n: "Tremix Flooring",
+          c: "External Works",
+          u: "Sq.Ft.",
+          b: 100,
+          oh: 0,
+          f: fa,
+          q: (v) => v.L * v.W,
+          lines: "",
+          demoOnly: 1,
+        },
+      ].map((a) => ({
+        vars: [],
+        status: a.demoOnly ? "Demo" : "Pending Client Verification",
+        ...a,
+      }));
+      const AK = Object.fromEntries(ACT.map((a) => [a.id, a]));
+
+      const mk = (f) =>
+        Object.fromEntries(
+          CAT.filter((c) => !c.rmc).map((c) => [
+            c.k,
+            { v: f(c), d: "2021-06-18" },
+          ]),
+        );
+      const S = {
+        view: "dash",
+        cp: "res",
+        profiles: [
+          {
+            id: "std",
+            n: "Standard Rates",
+            d: "Rates from supplied workbook (dt: 18/06/21)",
+          },
+          {
+            id: "res",
+            n: "Residential Project",
+            d: "Copy of Standard – residential jobs",
+          },
+          { id: "prem", n: "Premium Construction", d: "Standard +12% (demo)" },
+          {
+            id: "cs",
+            n: "Client-Specific Rates",
+            d: "Started from scratch – incomplete on purpose (demo)",
+          },
+        ],
+        def: "std",
+        rates: {
+          std: mk((c) => c.v),
+          res: mk((c) => c.v),
+          prem: mk((c) => Math.round(c.v * 112) / 100),
+          cs: Object.fromEntries(
+            ["cement", "metal", "csand"].map((k) => [
+              k,
+              { v: CK[k].v, d: "2021-06-18" },
+            ]),
+          ),
+        },
+        an: [],
+        pr: [],
+        hist: [],
+        A: null,
+        po: null,
+        q: "",
+        tab: "M",
+        rep: null,
+      };
+      let uid = 1;
+      const nid = () => "x" + uid++;
+      function seedAn(n, aid, vals, vars, pid) {
+        const a = {
+          id: nid(),
+          n,
+          aid,
+          vals,
+          vars,
+          pid: pid || "res",
+          notes: "",
+          date: "2026-12-18",
+        };
+        S.an.push(a);
+        return a;
+      }
+      const s1 = seedAn(
+          "PCC under footings (Demo Data)",
+          "pcc",
+          { L: 12, W: 8, D: 0.1 },
+          { g: "M10", own: "Contractor" },
+        ),
+        s2 = seedAn(
+          "Footings F1–F8 (Demo Data)",
+          "ftg",
+          { L: 2, W: 2, D: 0.6 },
+          { g: "M25", own: "Contractor" },
+        ),
+        s3 = seedAn(
+          "Ground floor brick walls (Demo Data)",
+          "brk",
+          { L: 60, H: 3, O: 12 },
+          { t: "230", own: "Contractor" },
+        ),
+        s4 = seedAn(
+          "Internal plaster – ground floor (Demo Data)",
+          "pl",
+          { L: 80, W: 30 },
+          { s: "River sand" },
+        ),
+        s5 = seedAn(
+          "Vitrified flooring – living (Demo Data)",
+          "vt",
+          { L: 30, W: 30, w: 5 },
+          {},
+        ),
+        s6 = seedAn(
+          "Warehouse PCC (Demo Data)",
+          "pcc",
+          { L: 30, W: 20, D: 0.1 },
+          { g: "M10", own: "Owner" },
+          "std",
+        );
+      const cnt = (id) => S.an.find((a) => a.id === id);
+      S.pr = [
+        {
+          id: nid(),
+          n: "Sample Residential Building",
+          cl: "Demo Client",
+          loc: "Nagpur (sample)",
+          pid: "res",
+          st: "Draft",
+          date: "2026-12-10",
+          area: 2400,
+          items: [s1, s2, s3, s4, s5].map((a) => ({
+            a: a.id,
+            q: calc(AK[a.aid], a.vals, a.vars, a.pid).qty,
+          })),
+        },
+        {
+          id: nid(),
+          n: "Demo Warehouse (finalized)",
+          cl: "Demo Client 2",
+          loc: "Sample site",
+          pid: "std",
+          st: "Finalized",
+          date: "2026-11-02",
+          area: 0,
+          items: [{ a: s6.id, q: 600 }],
+        },
+      ];
+      S.pr[1].snap = snapProj(S.pr[1]);
+
+      function calc(a, vals, vars, pid, snap) {
+        vars = { ct: "Normal", ...vars };
+        const V = {};
+        a.f.forEach((f) => (V[f[0]] = +vals[f[0]]));
+        const qty = a.q(V, vars),
+          sc = qty / a.b,
+          rows = [],
+          T = { M: 0, L: 0, E: 0, O: 0 };
+        let miss = [],
+          ded = 0;
+        (a.lines ? a.lines.split(";") : []).forEach((l) => {
+          let [m, cd] = l.split("@");
+          if (cd) {
+            const [k, v] = cd.split("=");
+            if (vars[k] !== v && !(v && vars[k] && vars[k].startsWith(v)))
+              return;
+          }
+          const w = m.endsWith("*");
+          if (w) m = m.slice(0, -1);
+          let [key, co, lb] = m.split(":");
+          if (key == "rmc") key = "rmc" + vars.g;
+          const c = CK[key];
+          let q =
+            (co[0] == "$" ? MIX[vars.g][co[1]] : +co) *
+            sc *
+            (w ? 1 + (V.w || 0) / 100 : 1);
+          const rr = snap ? snap[key] : (S.rates[pid][key] || {}).v,
+            ms = rr == null,
+            amt = ms ? 0 : q * rr;
+          if (ms) miss.push(c.n);
+          T[c.t] += amt;
+          if (key === "cement" && a.own && vars.own === "Owner") ded += amt;
+          rows.push({
+            n: lb || c.n,
+            t: c.t,
+            q,
+            u: c.u,
+            r: rr,
+            amt,
+            ms,
+            d: (S.rates[pid][key] || {}).d,
+          });
+        });
+        const sub = rows.reduce((s, r) => s + r.amt, 0),
+          oh = typeof a.oh === "function" ? a.oh(vars) : a.oh,
+          ohA = (sub * oh) / 100,
+          tot = sub + ohA - ded;
+        return {
+          qty,
+          rows,
+          T,
+          sub,
+          oh,
+          ohA,
+          ded,
+          total: tot,
+          unit: qty > 0 ? tot / qty : 0,
+          miss,
+          ok: !miss.length && a.lines !== "",
+        };
+      }
+      function calcA(a, pid, snap) {
+        return calc(AK[a.aid], a.vals, a.vars, pid || a.pid, snap);
+      }
+      function projCalc(p) {
+        if (p.st === "Finalized") return p.snap;
+        const rates = {};
+        const it = p.items.map((i) => {
+          const a = S.an.find((x) => x.id === i.a),
+            r = calcA(a, p.pid),
+            sc = r.qty ? i.q / r.qty : 0;
+          return {
+            n: a.n,
+            u: AK[a.aid].u,
+            q: i.q,
+            rate: r.unit,
+            amt: r.unit * i.q,
+            M: r.T.M * sc,
+            L: r.T.L * sc,
+            O: r.T.O * sc,
+            oh: r.ohA * sc,
+            ded: -r.ded * sc,
+            miss: r.miss,
+          };
+        });
+        return pack(
+          it,
+          Object.fromEntries(
+            CAT.map((c) => [c.k, (S.rates[p.pid][c.k] || {}).v]),
+          ),
+        );
+      }
+      function pack(it, rates) {
+        const s = (k) => it.reduce((a, i) => a + i[k], 0);
+        return {
+          it,
+          rates,
+          M: s("M"),
+          L: s("L"),
+          O: s("O"),
+          oh: s("oh"),
+          ded: s("ded"),
+          total: s("amt"),
+          miss: it.some((i) => i.miss.length),
+        };
+      }
+      function snapProj(p) {
+        const live = Object.assign({}, p, { st: "Draft" }),
+          r = projCalc(live);
+        return { ...r, date: "2026-11-02" };
+      }
+
+      let DL = null;
+      if (typeof claude !== "undefined")
+        claude
+          .use("downloads")
+          .then((x) => (DL = x))
+          .catch(() => {});
+      const today = () => new Date().toISOString().slice(0, 10);
+      function estData() {
+        const p = E(),
+          r = projCalc(p),
+          it = r.it;
+        if (!it.length) {
+          toast("Your estimate is empty – add some work first.");
+          return null;
+        }
+        const t = [
+          ["Materials", r.M],
+          ["Labour", r.L],
+          ["Other (water, machinery)", r.O],
+          ["Overhead & profit", r.oh],
+        ];
+        if (r.ded) t.push(["Cement supplied by owner (deducted)", r.ded]);
+        t.push(["GRAND TOTAL", r.total]);
+        return {
+          file: "RateWise-Estimate-" + today(),
+          title: p.n,
+          meta: [
+            ["Rate list", pn(S.cp)],
+            ["Date", today()],
+          ],
+          head: [
+            "No.",
+            "Work",
+            "Quantity",
+            "Unit",
+            "Rate (Rs.)",
+            "Amount (Rs.)",
+          ],
+          w: [10, 70, 22, 16, 32, 34],
+          num: [2, 4, 5],
+          rows: it.map((i, x) => [
+            x + 1,
+            i.n,
+            +(+i.q).toFixed(3),
+            i.u,
+            +i.rate.toFixed(2),
+            +i.amt.toFixed(2),
+          ]),
+          tot: t.map(([a, b]) => [a, +b.toFixed(2)]),
+        };
+      }
+      const clean = (s) =>
+        String(s).replace(
+          /[^\x20-\x7E\u00A0-\u00FF\u2013\u2014\u2018\u2019\u201C\u201D]/g,
+          "",
+        );
+      const fmtN = (n) =>
+        (+n).toLocaleString("en-IN", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 3,
+        });
+      function mkXlsx(d) {
+        const pad = Array(d.head.length - 2).fill(""),
+          aoa = [
+            [d.title],
+            [],
+            ...d.meta,
+            [],
+            d.head,
+            ...d.rows,
+            [],
+            ...d.tot.map(([a, b]) => pad.concat([a, b])),
+          ];
+        const ws = XLSX.utils.aoa_to_sheet(aoa);
+        ws["!cols"] = d.w.map((x) => ({ wch: Math.round(x * 0.9) }));
+        Object.keys(ws).forEach((k) => {
+          if (k[0] != "!" && typeof ws[k].v == "number") ws[k].z = "#,##0.00";
+        });
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "RateWise");
+        return new Uint8Array(
+          XLSX.write(wb, { bookType: "xlsx", type: "array" }),
+        );
+      }
+      function mkPdf(d) {
+        const doc = new jspdf.jsPDF({ unit: "mm", format: "a4" }),
+          L = 13,
+          R = 197;
+        let y = 18;
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(16);
+        doc.text(clean(d.title), L, y);
+        y += 8;
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(11);
+        d.meta.forEach(([k, v]) => {
+          doc.text(clean(k) + ": " + clean(v), L, y);
+          y += 6;
+        });
+        y += 3;
+        const xs = [];
+        let x0 = L;
+        d.w.forEach((w) => {
+          xs.push(x0);
+          x0 += w;
+        });
+        const head = () => {
+          doc.setFillColor(232, 115, 12);
+          doc.rect(L, y - 5, R - L, 8, "F");
+          doc.setTextColor(255);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(10);
+          d.head.forEach((t, i) =>
+            d.num.includes(i)
+              ? doc.text(t, xs[i] + d.w[i] - 1, y, { align: "right" })
+              : doc.text(t, xs[i] + 1, y),
+          );
+          doc.setTextColor(0);
+          doc.setFont("helvetica", "normal");
+          y += 8;
+        };
+        head();
+        d.rows.forEach((r) => {
+          const tc = r.map((c, i) =>
+              d.num.includes(i)
+                ? [fmtN(c)]
+                : doc.splitTextToSize(clean(c), d.w[i] - 2),
+            ),
+            n = Math.max(...tc.map((a) => a.length)),
+            h = n * 5 + 2;
+          if (y + h > 280) {
+            doc.addPage();
+            y = 18;
+            head();
+          }
+          tc.forEach((ls, i) =>
+            d.num.includes(i)
+              ? doc.text(ls[0], xs[i] + d.w[i] - 1, y, { align: "right" })
+              : doc.text(ls, xs[i] + 1, y),
+          );
+          y += h;
+          doc.setDrawColor(210);
+          doc.line(L, y - 4, R, y - 4);
+        });
+        y += 4;
+        doc.setFontSize(11);
+        d.tot.forEach(([a, b], i) => {
+          if (y > 280) {
+            doc.addPage();
+            y = 18;
+          }
+          const big = i >= d.tot.length - (d.title.startsWith("Rate") ? 2 : 1);
+          doc.setFont("helvetica", big ? "bold" : "normal");
+          doc.setFontSize(big ? 13 : 11);
+          doc.text(clean(a), R - 45, y, { align: "right" });
+          doc.text("Rs. " + fmtN(b), R, y, { align: "right" });
+          y += 7;
+        });
+        return doc.output("arraybuffer");
+      }
+      function browserSave(n, data) {
+        const b = new Blob([data], {
+            type: n.endsWith(".pdf")
+              ? "application/pdf"
+              : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          }),
+          u = URL.createObjectURL(b),
+          a = document.createElement("a");
+        a.href = u;
+        a.download = n;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 3000);
+      }
+      async function expo(kind, d) {
+        if (!d) return;
+        try {
+          let data, ext;
+          if (kind == "x") {
+            if (typeof XLSX == "undefined")
+              return toast(
+                "Excel tool could not load. Check your internet and reload.",
+              );
+            data = mkXlsx(d);
+            ext = ".xlsx";
+          } else {
+            if (typeof jspdf == "undefined")
+              return toast(
+                "PDF tool could not load. Check your internet and reload.",
+              );
+            data = mkPdf(d);
+            ext = ".pdf";
+          }
+          if (DL) await DL.save({ filename: d.file + ext, data });
+          else browserSave(d.file + ext, data);
+          toast("✓ " + (kind == "x" ? "Excel" : "PDF") + " file ready");
+        } catch (e) {
+          if (e && e.code == "declined") return;
+          toast("Could not create the file: " + esc((e && e.message) || e));
+        }
+      }
+      const TTN = { M: "Material", L: "Labour", O: "Other" };
+      S.profiles = S.profiles.slice(0, 3);
+      S.cp = "res";
+      S.pr[0].items = [];
+      S.pr[0].n = "My Estimate";
+      const RMCD = {
+        M10: 4300,
+        M15: 4600,
+        M20: 5100,
+        M25: 5450,
+        M30: 6000,
+        M35: 6550,
+        M40: 6950,
+      };
+      ["std", "res", "prem"].forEach((id) =>
+        GR.forEach((g) => {
+          S.rates[id]["rmc" + g] = {
+            v: id == "prem" ? Math.round(RMCD[g] * 1.12) : RMCD[g],
+            d: "2026-12-22",
+          };
+        }),
+      );
+      S.tab = 1;
+      S.rt = "";
+      S.q = "";
+      const E = () => {
+        const p = S.pr[0];
+        p.pid = S.cp;
+        return p;
+      };
+      function initW(id) {
+        const a = AK[id];
+        S.W = {
+          aid: id,
+          vals: Object.fromEntries(a.f.map((f) => [f[0], f[3]])),
+          vars: Object.fromEntries(a.vars.map((v) => [v.id, v.d || v.o[0]])),
+        };
+      }
+      initW("pcc");
+      function toast(h) {
+        const t = $("#toast");
+        t.innerHTML = h;
+        t.style.display = "block";
+        clearTimeout(t._t);
+        t._t = setTimeout(() => (t.style.display = "none"), 6000);
+      }
+      const pn = (id) => (S.profiles.find((p) => p.id === id) || {}).n,
+        sel = (id, l, v, oc) =>
+          `<select id="${id}" onchange="${oc}">${l.map(([a, b]) => `<option value="${esc(a)}" ${a == v ? "selected" : ""}>${esc(b)}</option>`).join("")}</select>`;
+      function setTab(n) {
+        S.tab = n;
+        S.added = null;
+        S.hl = null;
+        render();
+      }
+      function startEd(m) {
+        if (m == "delete" && S.profiles.length < 2) {
+          return toast(
+            "You need at least one rate list, so this one cannot be deleted.",
+          );
+        }
+        S.ed = m;
+        render();
+        if (m == "rename") {
+          const e = $("#rn");
+          e.focus();
+          e.select();
+        }
+      }
+      function saveName() {
+        const v = $("#rn").value.trim();
+        if (!v) return toast("Name cannot be empty");
+        if (
+          S.profiles.some(
+            (p) => p.id != S.cp && p.n.toLowerCase() == v.toLowerCase(),
+          )
+        )
+          return toast("Another list already has this name");
+        S.profiles.find((p) => p.id == S.cp).n = v;
+        S.ed = null;
+        render();
+        toast("List renamed to <b>" + esc(v) + "</b>");
+      }
+      function delList() {
+        if (S.profiles.length < 2) {
+          S.ed = null;
+          render();
+          return toast("You need at least one rate list.");
+        }
+        const id = S.cp,
+          n = pn(id);
+        S.profiles = S.profiles.filter((p) => p.id != id);
+        delete S.rates[id];
+        S.cp = S.profiles[0].id;
+        S.ed = null;
+        render();
+        toast(
+          "<b>" + esc(n) + "</b> deleted. Now using “" + esc(pn(S.cp)) + "”.",
+        );
+      }
+      function render() {
+        const t = [["1. Rates"], ["2. Calculate"], ["3. Estimate"]];
+        $("#app").innerHTML =
+          `<div class="top"><h1>🏗️ Rate<b>Wise</b></h1><div class="row" style="margin:0">${
+            S.ed == "rename"
+              ? `<div class="f">New name<input id="rn" value="${esc(pn(S.cp))}" onkeydown="if(event.key=='Enter')saveName()"></div><button class="p" onclick="saveName()">Save</button><button onclick="startEd(null)">Cancel</button>`
+              : S.ed == "delete"
+                ? `<span>Delete <b>${esc(pn(S.cp))}</b> and all its rates?</span><button class="p" style="background:var(--bad);border-color:var(--bad)" onclick="delList()">Yes, delete</button><button onclick="startEd(null)">Cancel</button>`
+                : `<div class="f">Rate list${sel(
+                    "rl",
+                    S.profiles.map((p) => [p.id, p.n]),
+                    S.cp,
+                    "S.cp=this.value;render()",
+                  )}</div><button onclick="startEd('rename')">✎ Rename</button><button class="d" onclick="startEd('delete')">🗑 Delete</button><button onclick="newList()">+ New list</button>`
+          }</div></div>
+ <div class="tabs">${t.map((x, i) => `<button class="${S.tab == i + 1 ? "on" : ""}" onclick="setTab(${i + 1})">${x}</button>`).join("")}</div>${[tab1, tab2, tab3][S.tab - 1]()}`;
+        if (S.tab == 2) showRes();
+      }
+      function tab1() {
+        const rows = CAT.filter(
+          (c) =>
+            !c.demo &&
+            (!S.rt || (S.rt == "RMC" ? c.rmc : c.t == S.rt)) &&
+            c.n.toLowerCase().includes(S.q.toLowerCase()),
+        );
+        return `<div class="card"><b>Step 1 – Check your rates.</b> Change any rate and your estimate updates by itself.<div class="row" style="margin-top:10px"><input id="qs" placeholder="Search e.g. cement" value="${esc(S.q)}" oninput="S.q=this.value;const p=this.selectionStart;render();const e=$('#qs');e.focus();e.setSelectionRange(p,p)"><div>${[
+          ["", "All"],
+          ["M", "Material"],
+          ["L", "Labour"],
+          ["O", "Other"],
+          ["RMC", "Ready-mix concrete"],
+        ]
+          .map(
+            ([k, l]) =>
+              `<span class="chip ${S.rt == k ? "on" : ""}" onclick="S.rt='${k}';render()">${l}</span>`,
+          )
+          .join("")}</div></div>
+ <div class="tw"><table><tr><th>Item</th><th>Unit</th><th class="n">Rate (₹)</th></tr>${rows.map((c) => `<tr><td>${esc(c.n)}</td><td>per ${c.u}</td><td class="n"><input class="r" type="number" min="0" step="any" value="${(S.rates[S.cp][c.k] || { v: "" }).v}" placeholder="Enter rate" onchange="setRate('${c.k}',this)"></td></tr>`).join("")}</table></div></div>`;
+      }
+      function setRate(k, el) {
+        const v = +el.value,
+          cur = S.rates[S.cp][k],
+          o = cur ? cur.v : null;
+        if (el.value === "" || !(v >= 0)) {
+          el.value = o == null ? "" : o;
+          return toast("Please enter a valid rate");
+        }
+        if (v === o) return;
+        const b = projCalc(E()).total;
+        S.rates[S.cp][k] = { v, d: new Date().toISOString().slice(0, 10) };
+        const a = projCalc(E()).total;
+        toast(
+          `<b>${CK[k].n}</b>: ${o == null ? INR(v) : INR(o) + " → " + INR(v)}` +
+            (E().items.length
+              ? `<br>Estimate total: ${INR(b)} → ${INR(a)}`
+              : ""),
+        );
+      }
+      function newList() {
+        const n = prompt ? "" : "";
+        const id = nid();
+        S.profiles.push({ id, n: pn(S.cp) + " (copy)", d: "" });
+        S.rates[id] = JSON.parse(JSON.stringify(S.rates[S.cp]));
+        S.cp = id;
+        render();
+        toast(
+          "New rate list created as a copy – edit its rates freely. Other lists stay unchanged.",
+        );
+      }
+      function tab2() {
+        const W = S.W,
+          a = AK[W.aid],
+          cats = [...new Set(ACT.map((x) => x.c))];
+        return `<div class="card"><b>Step 2 – Find the rate of any work.</b><div class="row" style="margin-top:10px"><div class="f">What work?<select onchange="initW(this.value);render()">${cats
+          .map(
+            (c) =>
+              `<optgroup label="${c}">${ACT.filter((x) => x.c == c)
+                .map(
+                  (x) =>
+                    `<option value="${x.id}" ${x.id == W.aid ? "selected" : ""}>${x.n}</option>`,
+                )
+                .join("")}</optgroup>`,
+          )
+          .join("")}</select></div></div>
+ <div class="row">${a.f.map((f) => `<div class="f">${f[1]} (${f[2]})<input type="number" min="0" step="any" value="${W.vals[f[0]]}" oninput="S.W.vals['${f[0]}']=this.value;showRes()"></div>`).join("")}${a.vars
+   .filter((v) => !(v.id == "own" && /^Ready/.test(S.W.vars.ct || "")))
+   .map(
+     (v) =>
+       `<div class="f">${v.l}${sel(
+         "v" + v.id,
+         v.o.map((o) => [o, o]),
+         W.vars[v.id],
+         `S.W.vars['${v.id}']=this.value;${v.id == "ct" ? "render()" : "showRes()"}`,
+       )}</div>`,
+   )
+   .join("")}</div><div id="res"></div></div>`;
+      }
+      function showRes() {
+        const W = S.W,
+          a = AK[W.aid],
+          o = $("#res");
+        for (const f of a.f) {
+          const v = W.vals[f[0]];
+          if (
+            v === "" ||
+            isNaN(+v) ||
+            +v < 0 ||
+            (+v === 0 && f[0] != "w" && f[0] != "O")
+          ) {
+            W.r = null;
+            return (o.innerHTML = `<div class="err">Please enter a valid number for “${f[1]}”.</div>`);
+          }
+        }
+        if (!a.lines) {
+          W.r = null;
+          return (o.innerHTML =
+            '<div class="err">Your Excel sheet has no data for this work yet, so it cannot be calculated.</div>');
+        }
+        const r = calc(a, W.vals, W.vars, S.cp);
+        if (r.miss.length) {
+          W.r = null;
+          const rm = /^Ready/.test(W.vars.ct || "");
+          return (o.innerHTML =
+            `<div class="err">The rate for “${[...new Set(r.miss)][0]}” is not entered yet.</div><div class="row" style="margin-top:10px"><button class="p" onclick="S.rt='${rm ? "RMC" : ""}';setTab(1)">Enter ${rm ? "Ready-mix rates" : "the rate"} in Step 1</button></div>` +
+            gradeBox(a, W));
+        }
+        W.r = r;
+        const g = ["M", "L", "O"].filter((t) => r.rows.some((x) => x.t == t));
+        o.innerHTML =
+          `<div class="stats"><div class="stat"><span>Rate per ${a.u}</span><b>${INR(r.unit)}</b></div><div class="stat main"><span>Total for ${+r.qty.toFixed(2)} ${a.u}</span><b>${INR(r.total)}</b></div></div>
+ <div class="row" style="margin-top:12px"><button class="p" style="font-size:18px;padding:12px 20px" onclick="addW()">+ Add to estimate</button></div>
+ <details><summary>Show how it is calculated</summary><div class="tw"><table><tr><th>Item</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr>${g
+   .map((t) =>
+     r.rows
+       .filter((x) => x.t == t)
+       .map(
+         (x) =>
+           `<tr><td>${esc(x.n)}</td><td class="n">${+x.q.toFixed(3)} ${x.u}</td><td class="n">${INR(x.r)}</td><td class="n">${INR(x.amt)}</td></tr>`,
+       )
+       .join(""),
+   )
+   .join("")}
+ <tr><td colspan="3">Overhead & profit (${r.oh}%)</td><td class="n">${INR(r.ohA)}</td></tr>${r.ded ? `<tr><td colspan="3">Less: cement given by owner</td><td class="n">−${INR(r.ded)}</td></tr>` : ""}<tr class="tot"><td colspan="3">Total</td><td class="n">${INR(r.total)}</td></tr></table></div></details>` +
+          gradeBox(a, W);
+      }
+      function gradeBox(a, W) {
+        if (!a.vars.some((v) => v.id == "g")) return "";
+        const g = W.vars.g,
+          m = MIX[g],
+          ok = a.id == "pcc" || GR.indexOf(g) >= 2;
+        if (/^Ready/.test(W.vars.ct || "")) {
+          const rr = (S.rates[S.cp]["rmc" + g] || {}).v;
+          return `<div class="card" style="margin-top:14px"><b>Concrete grade ${g}</b> – Ready-mix concrete<div class="stats"><div class="stat sm"><span>Ready-mix rate per Cu.M. (Step 1)</span><b>${rr == null ? "Not entered" : INR(rr)}</b></div></div>${ok ? "" : '<div class="err">IS 456 allows RCC only from M20 upward. ' + g + " is meant for plain concrete (PCC).</div>"}</div>`;
+        }
+        const rows = [g]
+          .map((x) => {
+            const r = calc(a, W.vals, { ...W.vars, g: x }, S.cp),
+              k = MIX[x];
+            return `<tr style="font-weight:700"><td>${x}</td><td>${k.type}</td><td>${k.ratio}</td><td class="n">${k.c.toFixed(2)}</td><td class="n">${k.s.toFixed(3)}</td><td class="n">${k.m.toFixed(3)}</td><td class="n">${INR(r.unit)}</td></tr>`;
+          })
+          .join("");
+        return `<div class="card" style="margin-top:14px"><b>Concrete grade ${g}</b> – ${m.type} mix, ${m.ratio}<div class="mu">Cement ${m.kg.toFixed(0)} kg (${(m.kg / 50).toFixed(2)} bags)${m.wc ? ` · water–cement ratio ${m.wc} · water ${m.w} L` : ""} per Cu.M.</div>${ok ? "" : '<div class="err">IS 456 allows RCC only from M20 upward. ' + g + " is meant for plain concrete (PCC).</div>"}
+ <div class="tw"><table><tr><th>Grade</th><th>Mix</th><th>Ratio (C : S : A)</th><th class="n">Cement bags</th><th class="n">Sand Cu.M.</th><th class="n">Metal Cu.M.</th><th class="n">Rate / Cu.M.</th></tr>${rows}</table></div></div>`;
+      }
+      function addW() {
+        const W = S.W,
+          a = AK[W.aid];
+        if (!W.r) return;
+        const an = {
+          id: nid(),
+          n:
+            a.n +
+            " – " +
+            Object.entries(W.vars)
+              .filter(([k]) => !(k == "own" && /^Ready/.test(W.vars.ct || "")))
+              .map((e) => e[1])
+              .join(", "),
+          aid: W.aid,
+          vals: { ...W.vals },
+          vars: { ...W.vars },
+          pid: S.cp,
+          notes: "",
+          date: "",
+        };
+        S.an.push(an);
+        E().items.push({ a: an.id, q: W.r.qty });
+        S.tab = 3;
+        S.added = an.n;
+        S.hl = E().items.length - 1;
+        render();
+        const e = $("#hl");
+        if (e && e.scrollIntoView) e.scrollIntoView({ block: "center" });
+        toast("✓ Added to your estimate – see the highlighted row");
+      }
+      function tab3() {
+        const p = E(),
+          r = projCalc(p);
+        if (!p.items.length)
+          return `<div class="card"><b>Step 3 – Your estimate is empty.</b><p>Go to <b>2. Calculate</b>, work out the rate of a job, then press <b>+ Add to estimate</b>. It will appear here.</p><button class="p" onclick="setTab(2)">Go to 2. Calculate</button></div>`;
+        return `<div class="card"><b>Step 3 – Your estimate</b> <span class="mu">using “${pn(S.cp)}”</span>${S.added ? `<div class="ok" style="margin-top:10px">✓ Added: ${esc(S.added)}</div>` : ""}
+ <div class="stats"><div class="stat main"><span>Grand total</span><b>${INR(r.total)}</b></div><div class="stat"><span>Works in estimate</span><b>${p.items.length}</b></div></div>
+ <div class="stats"><div class="stat sm"><span>Materials</span><b>${INR(r.M)}</b></div><div class="stat sm"><span>Labour</span><b>${INR(r.L)}</b></div><div class="stat sm"><span>Other</span><b>${INR(r.O)}</b></div><div class="stat sm"><span>Overhead & profit</span><b>${INR(r.oh)}</b></div></div><div class="tw"><table><tr><th>Work</th><th class="n">Quantity</th><th class="n">Rate</th><th class="n">Amount</th><th></th></tr>${r.it.map((i, x) => `<tr ${S.hl === x ? 'class="hl" id="hl"' : ""}><td>${esc(i.n)}</td><td class="n"><input class="r" type="number" min="0" step="any" value="${+(+i.q).toFixed(2)}" onchange="qty(${x},this)"> ${i.u}</td><td class="n">${INR(i.rate)}</td><td class="n">${INR(i.amt)}</td><td><button class="d" onclick="del(${x})">✕</button></td></tr>`).join("")}
+ <tr class="tot"><td colspan="3">Grand total</td><td class="n">${INR(r.total)}</td><td></td></tr></table></div>
+ ${r.ded ? `<p class="mu">Cement supplied by owner already deducted: −${INR(-r.ded)}</p>` : ""}
+ <div class="row"><button class="p" onclick="expo('p',estData())">⬇ Download PDF</button><button onclick="expo('x',estData())">⬇ Download Excel</button></div></div>`;
+      }
+      function qty(x, el) {
+        if (!(+el.value > 0)) {
+          toast("Quantity must be more than 0");
+          return render();
+        }
+        E().items[x].q = +el.value;
+        render();
+      }
+      function del(x) {
+        if (confirm && false) return;
+        E().items.splice(x, 1);
+        render();
+      }
+      render();
+    </script>
+  </body>
+</html>
