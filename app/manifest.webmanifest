@@ -1,23 +1,11 @@
 {
-  "name": "RateWise - Construction Estimates",
-  "short_name": "RateWise",
-  "description": "Construction rates, ready-mix concrete and draft estimates on this device",
-  "id": "./",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#334e44",
-  "theme_color": "#334e44",
+  "id": "./", "start_url": "./", "scope": "./",
+  "name": "RateWise – Construction Estimates", "short_name": "RateWise",
+  "description": "Prepare Civil, MEP and Interior rate analyses and estimates on your device.",
+  "lang": "en-IN", "display": "standalone", "background_color": "#334e44", "theme_color": "#334e44",
   "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
-  ]
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png"}
+  ],
+  "categories":["business","productivity"]
 }

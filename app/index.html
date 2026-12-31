@@ -2,6 +2,14 @@
 <html lang="en" data-theme="sage">
   <head>
     <meta charset="utf-8" />
+    <meta name="ratewise-app" content="6.1">
+    <meta name="theme-color" content="#334e44">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="RateWise">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon-192.png">
+    <link rel="apple-touch-icon" href="./icon-180.png">
     <title>RateWise – Easy Construction Rate Analysis</title>
     <meta
       name="viewport"
@@ -246,9 +254,6 @@
         z-index: 9;
       }
     </style>
-    <link rel="manifest" href="./manifest.webmanifest">
-    <link rel="apple-touch-icon" href="./icon-180.png">
-    <link rel="icon" href="./icon-192.png">
     <meta name="theme-color" content="#334e44">
     <style>
       :root{--ac:#b34909}
@@ -493,12 +498,82 @@ header{justify-content:space-between;gap:12px}
  #workspace #saving[data-error]{display:block;color:#fff4da;background:#77372b;padding:10px 14px;border-radius:8px}
  @media(max-width:380px){#workspace .top h1{white-space:normal;margin-right:0;font-size:21px}#workspace .tabs button{font-size:12px}}
  @media print{#report{overflow-wrap:anywhere}#report table{width:100%}#report th,#report td{background:#fff!important;color:#111!important;position:static}}
- </style></head><body class="opening">
-<header><div class="logo"><svg viewBox="0 0 32 32"><path d="M2 26V10l14-7 14 7v16l-14 5-14-5ZM2 10l14 7 14-7M16 17v14M9 13v-3l7-3 7 3v3M9 14v9l7 3 7-3v-9"/></svg>RateWise</div><div id="account"><button hidden id="install">Install RateWise</button></div></header>
+ .rwFinder{position:relative;min-width:0;z-index:8}
+.rwFinder>svg{width:21px;height:21px;position:absolute;top:50%;transform:translateY(-50%);left:16px;color:#315242;pointer-events:none;stroke-width:2}
+.rwFinder input[type=search],#workspace .rwFinder input[type=search]{display:block;appearance:auto;width:100%;height:49px;font:500 16px 'Segoe UI',Arial,sans-serif;border-radius:14px;border:1px solid #c3d2b7;background:#f1f6e8;color:#18382b;padding:0 13px 0 47px;outline-offset:3px;min-width:0}
+.rwFinder input::placeholder{color:#3e5848;opacity:1}
+.rwFinder input:focus-visible{outline:3px solid var(--lime)}
+.rwResults{position:absolute;left:0;right:0;top:calc(100% + 7px);background:#16392f;border:1px solid #88a594;border-radius:15px;color:#f8fbf1;box-shadow:0 12px 28px #0e201b47;max-height:min(348px,44svh);overflow:auto;overscroll-behavior:contain;scrollbar-color:#91ab89 #1a3a31}
+.rwResults [role=option],.rwResults .noHit{padding:13px 15px;text-align:left;font-size:15px;line-height:1.35}
+.rwResults [role=option]{display:flex;align-items:center;gap:10px;justify-content:space-between;cursor:pointer}
+.rwResults [role=option]+[role=option]{border-top:1px solid #ffffff29}
+.rwResults b{font-weight:600}.rwResults i{font-size:20px;font-style:normal;color:var(--lime)}
+.rwResults small{display:block;font-size:13px;color:#c4d7ca;margin-top:3px}
+.rwResults [role=option]:is(:hover,[aria-selected=true]){background:#395d46;color:#eefdb0}
+.rwAnnounce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#sectionFinder{flex:1 1 280px;max-width:540px;margin-right:auto}
+#workspace .rwFinder input[type=search]{height:43px;border-radius:10px}
+#workspace .toolbar{flex-wrap:wrap}
+#workspace .toolbar #backHome{flex:none}
+#workspace #mode{max-width:32%}
+#workspace .tabs{z-index:3}
+@media(max-width:740px){#workspace #sectionFinder{order:3;flex-basis:100%;max-width:none}#workspace #mode{max-width:55%}}
+@media(max-width:410px){.rwFinder input[type=search],#workspace .rwFinder input[type=search]{padding-left:37px;font-size:16px}.rwFinder>svg{left:11px;width:18px}}
+@media screen{
+ #workspace .spec{margin:12px 0 16px}
+ #workspace .specFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:12px 0}
+ #workspace .spec label{display:block;min-width:0;color:var(--mu);font-weight:550;font-size:15px}
+ #workspace .specFields :is(input,select){display:block;width:100%;min-width:0;max-width:100%;margin-top:6px;height:45px;font-size:16px}
+ #workspace .spec .dimensionChoice{display:flex;align-items:center;gap:9px;width:fit-content;cursor:pointer}
+ #workspace .dimensionChoice input{width:17px;height:17px;accent-color:var(--accent);margin:0}
+ #workspace .spec input[readonly]{background:#b2c9b0}
+ #workspace .spec input[aria-invalid=true]{border-color:#a03434;background:#ffe6dc}
+ #workspace .specRates{border-top:1px solid var(--bd);margin-top:17px;padding-top:14px}
+ #workspace .specRates b{color:var(--accent)}
+ #workspace .spec .mu{margin:6px 0 10px;line-height:1.5;font-size:14px}
+ #workspace #app .card button.goSpec:not(.p):not(.chip){background:none;border:0;padding:0;text-align:left;color:var(--tx);font-size:inherit;white-space:normal}
+ #workspace #app .card button.goSpec:hover{color:var(--accent);text-decoration:underline}
+ #workspace .card .f:has(select[aria-label="What work?"]){width:100%;min-width:0}
+ #workspace select[aria-label="What work?"]{width:100%}
+}
+
+@media screen{
+ #workspace .basisNote{font-size:14px;line-height:1.55;color:var(--mu);margin:10px 0 14px}
+ #workspace .basisNote summary,#workspace .basisNote a{color:var(--accent);text-underline-offset:3px}
+ #workspace .basisNote p{margin:8px 0}
+ #workspace .rateLinks{display:flex;gap:6px 20px;flex-wrap:wrap}
+ #workspace .rateGroup{margin:12px 0;border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+ #workspace .rateGroup summary{padding:12px 14px;background:#19392e;color:var(--accent);font-weight:650;font-size:16px;margin:0}
+ #workspace .rateGroup summary small{float:right;color:var(--mu);font-weight:500}
+ #workspace .baseRate{display:grid;align-items:center;gap:14px;padding:10px 14px;border-top:1px solid var(--bd)}
+ #workspace .baseRate{grid-template-columns:minmax(0,1fr) 100px 120px}
+ #workspace .baseRate:hover{background:#315446}
+ #workspace .rateGroup input.r{width:100%;min-width:0;padding:9px 6px;margin:0;font-size:16px}
+ #workspace .rateGroup small{display:block;color:var(--mu);font-size:13px;font-weight:500}
+ #workspace .rateGroup .goSpec{overflow-wrap:anywhere;min-width:0;line-height:1.3}
+ @media(max-width:780px){
+   #workspace .baseRate{grid-template-columns:minmax(0,1fr) 105px;gap:4px 10px;padding:9px}
+   #workspace .baseRate input.r{grid-row:1/3;grid-column:2}
+   #workspace .baseRate span{overflow-wrap:anywhere}
+   #workspace .rateGroup summary{padding:12px 9px;font-size:15px}
+ }
+}
+#workspace .oldSize{margin-top:8px;max-width:285px}
+#workspace .oldSize select{font-size:14px}
+@media screen {
+  body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+  #account{flex-shrink:0}
+  #install{cursor:pointer;line-height:1.3;min-height:40px}
+  #install[hidden]{display:none!important}
+  #offlineState{font-size:12px;color:#f5fae8}
+  @media(max-width:540px){#account{flex-direction:column-reverse;align-items:flex-end;gap:2px}#install{min-height:34px;padding:7px 14px}#offlineState{font-size:11px}}
+}
+</style></head><body class="opening">
+<header><div class="logo"><svg viewBox="0 0 32 32"><path d="M2 26V10l14-7 14 7v16l-14 5-14-5ZM2 10l14 7 14-7M16 17v14M9 13v-3l7-3 7 3v3M9 14v9l7 3 7-3v-9"/></svg>RateWise</div><div id="account"><span id="offlineState" role="status"></span><button type="button" id="install">Install app</button></div></header>
 <main><section class="menu" aria-label="Work sections">
 <button type="button" class="choice" aria-controls="workspace"><span class="symbol"><svg viewBox="0 0 48 50" aria-hidden="true"><path d="M5 38l19 9 19-9-19-9z M5 27l19 9 19-9-19-9z M5 16l19 9 19-9-19-9z M5 16v22 M43 16v22 M24 25v22 M15 21v21 M34 21v21"/></svg></span><span><b>Civil Work</b><small>Columns, slabs and structure</small></span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
-<button type="button" class="choice" aria-controls="workspace"><span class="symbol"><svg viewBox="0 0 48 50" aria-hidden="true"><path d="M8 6h16v5H8z M10 11v12c0 10 7 17 17 17h9V28h-9c-3 0-5-2-5-5V11 M36 26h5v16h-5z M8 21h16v4H8z M27 26h5v16h-5z M13 28q2 6 9 8"/></svg></span><span><b>Plumbing Work</b><small>Pipe runs and connections</small></span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
-<button type="button" class="choice" aria-controls="workspace"><span class="symbol"><svg viewBox="0 0 48 50" aria-hidden="true"><path d="M10 24V13q0-5 5-5h18q5 0 5 5v11 M12 31V21q0-4-4-4t-4 4v14q0 3 4 3h32q4 0 4-3V21q0-4-4-4t-4 4v10z M12 31v-2q0-4 4-4h16q4 0 4 4v2 M10 38v5 M38 38v5 M24 8v17"/></svg></span><span><b>Interior Work</b><small>Furniture, cabinetry and finishes</small></span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
+<button type="button" class="choice" aria-controls="workspace"><span class="symbol"><svg viewBox="0 0 48 50" aria-hidden="true"><path d="M8 6h16v5H8z M10 11v12c0 10 7 17 17 17h9V28h-9c-3 0-5-2-5-5V11 M36 26h5v16h-5z M8 21h16v4H8z M27 26h5v16h-5z M13 28q2 6 9 8"/></svg></span><span><b>MEP</b><small>Plumbing and electrical work</small></span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
+<button type="button" class="choice" aria-controls="workspace"><span class="symbol"><svg viewBox="0 0 48 50" aria-hidden="true"><path d="M10 24V13q0-5 5-5h18q5 0 5 5v11 M12 31V21q0-4-4-4t-4 4v14q0 3 4 3h32q4 0 4-3V21q0-4-4-4t-4 4v10z M12 31v-2q0-4 4-4h16q4 0 4 4v2 M10 38v5 M38 38v5 M24 8v17"/></svg></span><span><b>Interior Work</b><small>Ceilings, paint, polish and gypsum</small></span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
 </section>
 <section id="viewer" class="viewer" aria-live="polite">
 <div class="stage"><img id="photo" alt="Bungalow exterior" draggable="false"><canvas aria-label="Construction animation"></canvas></div>
@@ -509,7 +584,11 @@ header{justify-content:space-between;gap:12px}
 </section></main>
 
 <section id="workspace" hidden>
- <div class="toolbar"><button id="backHome" type="button">← Home</button><span id="mode" hidden>Preparing offline launch…</span></div>
+ <div class="toolbar"><button id="backHome" type="button">← Home</button><div class="rwFinder" id="sectionFinder">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.2 15.2 6 6"/></svg>
+<input type="search" id="sectionQuery" placeholder="Search work in this section" aria-label="Search work in this section" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="sectionResults" maxlength="100" enterkeyhint="search">
+<div hidden class="rwResults" id="sectionResults" role="listbox" aria-label="Matching work items"></div>
+<div class="rwAnnounce" id="sectionCount" role="status"></div></div><span id="mode" hidden></span></div>
  <div id="app" hidden></div>
  <div id="pending" hidden><div><h1 id="tradeName"></h1><p id="tradeText"></p></div><img id="tradeImg" alt=""></div>
 </section>
@@ -545,6 +624,7 @@ gran|Granite stone steps|M|Sq.Ft.|150
 grans|Granite skirting|M|R.Mt.|60
 door|Flush door leaf|M|Sq.Ft.|90
 shut|Rolling shutter|M|Sq.Ft.|130
+tremix|Tremix Flooring M20 (all-inclusive quote)|O|Sq.Ft.|0
 paver|50 mm paving block (red)|M|Sq.Ft.|27
 psand|Plaster crush sand|M|Cu.M.|1250
 rmix|Readymix plaster|M|bag|250
@@ -610,6 +690,8 @@ w25|Water (masonry and paving)|O|LS|25
 w50|Water (plaster and tiles)|O|LS|50
 cur|Curing & water|O|LS|50
 nails|Nails|O|LS|25`;
+            const currencyNumber = new Intl.NumberFormat('en-IN',{useGrouping:false,maximumFractionDigits:2});
+      let trade=1;
       let CAT = RT.split("\n").map((l) => {
         const [k, n, t, u, v, d] = l.split("|");
         return { k, n, t, u, v: +v, demo: !!d };
@@ -915,28 +997,424 @@ nails|Nails|O|LS|25`;
         },
         {
           id: "trm",
-          n: "Tremix Flooring",
+          n: "Tremix Flooring M20",
           c: "External Works",
           u: "Sq.Ft.",
           b: 100,
           oh: 0,
           f: fa,
           q: (v) => v.L * v.W,
-          lines: "",
-          demoOnly: 1,
+          lines: "tremix:100",
+          quoted: true,
         },
       ].map((a) => ({
         vars: [],
         status: a.demoOnly ? "Demo" : "Pending Client Verification",
         ...a,
       }));
+// Civil Kushal Sheet.xlsx. IDs refer to the source sheet number and row.
+// [id, section, item, type or material, size, pricing unit, note]
+// Maharashtra PWD SSR 2022–23, general note on corporation limits.
+// The factor belongs to the completed item, not to local market prices.
+const areaFactor=1.05, sqft=1/0.09290304;
+const money2=x=>Math.round((x+Number.EPSILON)*100)/100;
+const unitBasis=(sum,lab,other,tag,why)=>{
+  const total=money2(sum),L=money2(lab),O=money2(other),M=money2(total-L-O);
+  if(![total,L,O,M].every(Number.isFinite)||total<=0||Math.min(M,L,O)<0)throw Error('Invalid rate basis '+why);
+  return {total,M,L,O,tag,why};
+};
+const schedule=(ref,price,lab,note,other=0,derived=false)=>unitBasis(price*areaFactor,lab*areaFactor,other*areaFactor,
+  derived?'PWD estimate':'PWD benchmark','SSR '+ref+' · '+note+' Includes the 5% city adjustment.');
+const localRate=(perFoot,labShare,note)=>unitBasis(perFoot*sqft,perFoot*sqft*labShare,0,'Local listing',note+' Based on ₹'+perFoot+' per sq ft. The labour split is an allowance.');
+const pileArea=Math.PI*0.6**2/4;
+const pileRate=(socket)=>schedule(socket?'22.29 + 22.40':'22.29',(4738+socket)/pileArea,1940/pileArea,
+  '600 mm bored M30 pile, excluding reinforcement. '+(socket?'Assumes one rig hour for each 10 m pile. ':'Excludes rock cutting. ')+'Revise for actual diameter and ground conditions.',socket/pileArea,true);
+function tileRate(supply,lay,wall,description){
+  const bed=(wall?958-608:904-608)*areaFactor;
+  return unitBasis(supply+bed+lay*areaFactor,lay*areaFactor,0,'Tile estimate',
+    description+' Installation allowance uses SSR '+(wall?'33.27':'33.40')+' with 5% on the installation portion. Includes tile supply.');
+}
+const cityPrices={
+ cv1r3:schedule('46.09 + 46.13',335*.35+930*.15,335*.35+930*.15,'Per sqM of floor, assume 0.35 CuM of masonry and 0.15 CuM of plain concrete. Excludes RCC cutting and haulage.',0,true),
+ cv1r5:unitBasis(24*sqft,0,24*sqft,'Budget estimate','Haulage allowance based on four ₹6,000 trips per 1,000 sq ft. Replace with the local haul and disposal quote.'),
+ cv1r7:schedule('21.33 + 21.36',7+.1*120,7+.1*120,'Light clearance and spreading 100 mm of available fill.',0,true),
+ cv1r9:schedule('21.06',227,127,'Mechanical hard murum excavation up to 1.5 m lift. Equipment balance under Other.',100),
+ cv1r10:schedule('21.08',284,159,'Mechanical hard murum excavation with 1.5–3 m lift. The schedule distinguishes depth, not machine brand.',125,true),
+ cv1r12:schedule('21.37',599,135,'Includes supplying fill from outside the site and compacting it.'),
+ cv1r14:schedule('21.22',107,6,'Preconstruction treatment of excavation surfaces.'),
+ cv1r16:schedule('21.20',1307,889,'Hard rock removal without blasting. Drilling and tools under Other.',418),
+ cv1r18:schedule('21.36',120,120,'Compacted backfill using approved material already on site.'),
+ cv2r2:pileRate(0),cv2r4:pileRate(1434/10),
+ cv2r8:schedule('22.60',7505,2165,'M25 pile cap. Reinforcement must be priced separately.'),
+ cv2r10:unitBasis(98000/5000,8500/5000,(6050+10800+3000+12000+4500+2000+6000)/5000,'Budget estimate','Illustrative 5,000 L underground RCC tank, ₹98,000 including excavation and backfill. Other includes bundled work. Check design, capacity and local quote.'),
+ cv2r13:schedule('24.01 + 28.07',.7*5830+.3*5940,.7*1616+.3*3398,'Plumb interpreted as plum concrete. Budget proxy using 70% M10 concrete and 30% rubble masonry rates. Confirm specification.',0,true),
+ cv3r4:schedule('28.07',5940,3398,'First sort random rubble masonry in 1:6 mortar for plinth walls.'),
+ cv4r3:schedule('32.11',639,412,'External sand-faced finish in two coats.'),
+ cv4r5:schedule('32.03 + 32.15',271+65,204+56,'12 mm internal plaster in 1:5 mortar with Neeru finish.'),
+ cv4r6:schedule('32.03 + 32.21',271+72,204+57,'12 mm internal plaster in 1:5 mortar plus fine cement finish.'),
+ cv5r3:schedule('33.40',1177,273,'Glossy vitrified floor tile, nominal 600 mm, including supply and laying.'),
+ cv5r4:tileRate(1800,273*1.5,false,'SSR material table p. 532, item 50. Large slab handling adds 50% to base labour.'),
+ cv5r5:tileRate(80*sqft,273*1.15,false,'Ahmednagar 2 × 4 ft tile allowance of ₹80 per sq ft. Labour uplift of 15%.'),
+ cv5r6:tileRate(105*sqft,273*1.3,false,'Assumed ₹105 per sq ft between the 600 × 1200 and 1200 × 1800 benchmarks. Labour uplift of 30%.'),
+ cv5r15:schedule('33.25',1255,434,'Glazed ceramic dado with adhesive. The previous ceramic rate is a starting allowance for each size. Verify the selected size before quoting.',0,true),
+ cv5r16:schedule('33.27',1392,434,'300 × 600 ceramic dado used as a proxy for porcelain. Verify the actual tile price.',0,true),
+ cv5r17:tileRate(65*sqft,434*1.1,true,'Porcelain allowance ₹65 per sq ft based on regional vitrified listings. Labour uplift of 10%.'),
+ cv5r18:tileRate(80*sqft,434*1.2,true,'Porcelain allowance ₹80 per sq ft based on a local 2 × 4 ft vitrified specification. Labour uplift of 20%.'),
+ cv5r19:tileRate(105*sqft,434*1.35,true,'Large porcelain allowance ₹105 per sq ft by interpolation. Labour uplift of 35%.'),
+ cv5r27:schedule('33.34',4024,332,'Polished granite flooring including laying.'),
+ cv5r29:schedule('33.06',1247,281,'Machine-polished Kota flooring.'),
+ cv5r33:schedule('33.68',4386*.6,679*.6,'Granite dado at an assumed 600 mm height. Adjust for actual height.',0,true),
+ cv5r35:schedule('33.81',1344*.6,366*.6,'Kota dado at an assumed 600 mm height. Adjust for actual height.',0,true),
+ cv5r37:schedule('33.38 + 33.34',(2812+4024)*.6,(395+332)*.6,'600 mm deep platform, Kadappa support and fascia plus a granite top allowance.',0,true),
+ cv5r40:schedule('33.34',4024*.6,332*.6,'600 mm deep granite top only. Bowl, cut-out and supports are extra.',0,true),
+ cv6r3:schedule('39.38',5213,1179,'Aluminium sliding window with glazing. Check frame and glass specification.'),
+ cv6r4:localRate(450,.15,'S B Window Systems, Ahilyanagar, sliding uPVC. Check installation and glazing.'),
+ cv6r5:localRate(15,.4,'Shelar Engitech, Ahilyanagar. Coating service on existing MS only, excluding the frame.'),
+ cv7r3:schedule('40.01',2097,316,'Window grille at 20 kg per sqM, including paint.'),
+ cv7r9:schedule('40.02',1707,316,'15 kg per sqM MS window grille used as a compound grille proxy. Excludes posts.',0,true),
+ cv7r11:schedule('23.09',2100,267,'MS grille gate, excluding automation.'),
+ cv7r15:schedule('40.04',2792,287,'15 kg per sqM MS grille railing used as a pipe railing proxy.',0,true),
+ cv7r16:schedule('40.08',3545/.9,476/.9,'SS 302 rate used as a proxy for SS 304 at 900 mm height. Confirm grade and gauge.',0,true),
+ cv7r19:schedule('40.08',3545/.9,476/.9,'SS 302 rate used as a proxy for SS 304 at 900 mm height. Confirm grade and gauge.',0,true),
+ cv7r20:localRate(1250,.15,'Ahmednagar listing for 12 mm frameless glass with channel and top rail. Verify system and fittings.'),
+ cv7r21:schedule('40.07',4704/.9,476/.9,'SS 304 with 8 mm glass. Converted from running metres at 900 mm height.',0,true),
+ cv8r4:schedule('35.24',163,28,'Two coats of textured synthetic paint.'),
+ cv8r7:schedule('35.25',261,172,'Exterior acrylic emulsion used as an Apex equivalent. Confirm brand and coverage.',0,true),
+ cv8r9:schedule('35.26',295,172,'Two coats of weather-resistant exterior paint.'),
+ cv8r13:schedule('36.11',48,19,'Oil-bound distemper, two coats excluding primer.'),
+ cv8r14:schedule('35.23',216,69,'Pearl or lustre finish.'),
+ cv8r15:schedule('35.12',101,44,'Two coats of flat oil paint on plaster, excluding primer.')
+};
+
+// Client workbook, Interior. Each finish has a separate rate per square metre.
+// Derived from the Plumbing and Electrical tabs of Kushal MEP & Interior.xlsx.
+const mepAliases={};
+const mepRows=[["mp3", "Plumbing · Sanitary ware", "Wall Hanging Commode", "", "", "Nos.", "", ["pwd", "42.86", 15026, 2120, "Wall-hung WC including concealed push valve. Check what is bundled before pricing a separate flush unit.", false], "wall hung wc toilet"],
+  ["mp4", "Plumbing · Sanitary ware", "S-Trap Commode", "", "", "Nos.", "", ["pwd", "43.20", 10768, 2120, "European closet without cistern used as a proxy. Check the actual S-trap model.", true], "s trap wc"],
+  ["mp5", "Plumbing · Sanitary ware", "Flush Cistern", "", "", "Nos.", "", ["pwd", "43.24", 1271, 313, "10 L high-level PVC cistern with fittings. Do not price a flush tank twice.", false], "flush tank"],
+  ["mp6", "Plumbing · Sanitary ware", "Drain Channel Fixing", "", "", "Nos.", "", ["budget", 1000, 450, 0, "One standard drain channel with fixing. Confirm channel length, grade and outlet."], ""],
+  ["mp7", "Plumbing · Sanitary ware", "Wash Basin", "", "", "Nos.", "", ["pwd", "41.63", 5599, 1935, "550 × 400 mm basin with fittings and connections. Check whether taps are already included.", false], "washbasin"],
+  ["mp8", "Plumbing · Sanitary ware", "Indian Pan / Orissa Pan", "", "", "Nos.", "", ["pwd", "42.30", 4007, 2368, "575 mm Orissa pan with S trap. Flush tank excluded.", false], "indian wc"],
+  ["mp9", "Plumbing · Sanitary ware", "Urinal Fixing", "", "", "Nos.", "", ["pwd", "41.60", 4788, 1154, "Urinal with 5 L cistern and connections. Avoid adding the same flush equipment twice.", false], ""],
+  ["mp10", "Plumbing · Sanitary ware", "Nahani Trap", "", "", "Nos.", "", ["pwd", "42.67", 539, 313, "100 mm PVC floor trap with grating.", false], "nhanitrap nahni floor trap"],
+  ["mp170", "Plumbing · CP fittings", "CP Tap", "Bib Cock", "", "Nos.", "Counted per fitting. The unit cell is blank in the workbook.", ["pwd", "42.83", 1108, 279, "Chrome-plated bib cock with wall flange.", false], ""],
+  ["mp171", "Plumbing · CP fittings", "CP Tap", "Angle Cock", "", "Nos.", "Counted per fitting. The unit cell is blank in the workbook.", ["budget", 550, 238, 0, "Angle cock with fixing. Labour allowance based on a comparable CP fitting."], ""],
+  ["mp172", "Plumbing · CP fittings", "CP Tap", "Stop Cock", "", "Nos.", "Counted per fitting. The unit cell is blank in the workbook.", ["budget", 700, 238, 0, "Stop cock with fixing. Verify connection size."], ""],
+  ["mp173", "Plumbing · CP fittings", "CP Tap", "Pillar Cock", "", "Nos.", "Counted per fitting. The unit cell is blank in the workbook.", ["pwd", "42.82", 1625, 238, "Long-neck pillar cock with aerator.", false], ""],
+  ["mp18", "Plumbing · CP fittings", "Wall Mixer", "", "", "Nos.", "", ["pwd", "42.81", 4738, 476, "Wall mixer with overhead shower provision.", false], ""],
+  ["mp19", "Plumbing · CP fittings", "Diverter", "", "", "Nos.", "", ["budget", 3600, 650, 0, "Diverter body and trim with fitting. Check model and wall finishing."], "diverter diverter valve"],
+  ["mp20", "Plumbing · CP fittings", "Health Faucet", "", "", "Nos.", "", ["budget", 790, 200, 0, "Health faucet with hose and holder. Material allowance uses an Ahilyanagar listing."], ""],
+  ["mp22", "Plumbing · CP fittings", "Flush Valve", "", "", "Nos.", "", ["budget", 2350, 450, 0, "Flush valve with installation. Check size, model and included flush equipment."], ""],
+  ["mp23", "Plumbing · CP fittings", "Urinal Flush Valve", "", "", "Nos.", "", ["budget", 1450, 350, 0, "Manual urinal flush valve. Check the supplied urinal package."], ""],
+  ["mp21c", "Plumbing · CP fittings", "Flush Tank", "Concealed", "", "Nos.", "", ["budget", 4500, 950, 0, "Concealed cistern and actuator. Check whether the frame is included."], ""],
+  ["mp21e", "Plumbing · CP fittings", "Flush Tank", "Exposed", "", "Nos.", "", ["pwd", "43.24", 1271, 313, "Exposed 10 L high-level PVC cistern as a proxy. Check for overlap with Flush Cistern.", true], ""],
+  ["mp320033", "Plumbing · Valves & strainers", "Ball Valve", "Brass", "25 mm", "Nos.", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 650, 170, 0, "Valve supply and fitting allowance. Verify the make, material, pressure class and end connections."], ""],
+  ["mp320034", "Plumbing · Valves & strainers", "Ball Valve", "Brass", "32 mm", "Nos.", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 950, 200, 0, "Valve supply and fitting allowance. Verify the make, material, pressure class and end connections."], ""],
+  ["mp320035", "Plumbing · Valves & strainers", "Ball Valve", "Brass", "40 mm", "Nos.", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 1480, 245, 0, "Valve supply and fitting allowance. Verify the make, material, pressure class and end connections."], ""],
+  ["mp320036", "Plumbing · Valves & strainers", "Ball Valve", "Brass", "50 mm", "Nos.", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 2200, 300, 0, "Valve supply and fitting allowance. Verify the make, material, pressure class and end connections."], ""],
+  ["mp320133", "Plumbing · Valves & strainers", "Ball Valve", "PVC", "25 mm", "Nos.", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 180, 170, 0, "Valve supply and fitting allowance. Verify the make, material, pressure class and end connections."], ""],
+  ["mp320134", "Plumbing · Valves & strainers", "Ball Valve", "PVC", "32 mm", "Nos.", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 245, 200, 0, "Valve supply and fitting allowance. Verify the make, material, pressure class and end connections."], ""],
+  ["mp320135", "Plumbing · Valves & strainers", "Ball Valve", "PVC", "40 mm", "Nos.", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 355, 245, 0, "Valve supply and fitting allowance. Verify the make, material, pressure class and end connections."], ""],
+  ["mp320136", "Plumbing · Valves & strainers", "Ball Valve", "PVC", "50 mm", "Nos.", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 475, 300, 0, "Valve supply and fitting allowance. Verify the make, material, pressure class and end connections."], ""],
+  ["mp321033", "Plumbing · Valves & strainers", "Gate Valve", "Brass", "25 mm", "Nos.", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 850, 170, 0, "Valve supply and fitting allowance. Verify the make, material, pressure class and end connections."], ""],
+  ["mp321034", "Plumbing · Valves & strainers", "Gate Valve", "Brass", "32 mm", "Nos.", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 1250, 200, 0, "Valve supply and fitting allowance. Verify the make, material, pressure class and end connections."], ""],
+  ["mp321035", "Plumbing · Valves & strainers", "Gate Valve", "Brass", "40 mm", "Nos.", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 1750, 245, 0, "Valve supply and fitting allowance. Verify the make, material, pressure class and end connections."], ""],
+  ["mp321036", "Plumbing · Valves & strainers", "Gate Valve", "Brass", "50 mm", "Nos.", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 2400, 300, 0, "Valve supply and fitting allowance. Verify the make, material, pressure class and end connections."], ""],
+  ["mp321133", "Plumbing · Valves & strainers", "Gate Valve", "PVC", "25 mm", "Nos.", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 360, 170, 0, "Valve supply and fitting allowance. Verify the make, material, pressure class and end connections."], ""],
+  ["mp321134", "Plumbing · Valves & strainers", "Gate Valve", "PVC", "32 mm", "Nos.", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 475, 200, 0, "Valve supply and fitting allowance. Verify the make, material, pressure class and end connections."], ""],
+  ["mp321135", "Plumbing · Valves & strainers", "Gate Valve", "PVC", "40 mm", "Nos.", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 680, 245, 0, "Valve supply and fitting allowance. Verify the make, material, pressure class and end connections."], ""],
+  ["mp321136", "Plumbing · Valves & strainers", "Gate Valve", "PVC", "50 mm", "Nos.", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 910, 300, 0, "Valve supply and fitting allowance. Verify the make, material, pressure class and end connections."], ""],
+  ["mp39", "Plumbing · Valves & strainers", "Brass Strainer", "", "32 mm", "Nos.", "Counted per strainer. The workbook gives no unit.", ["budget", 990, 210, 0, "Brass strainer and fixing. Verify mesh and end connections."], ""],
+  ["mp40", "Plumbing · Valves & strainers", "Brass Strainer", "", "40 mm", "Nos.", "Counted per strainer. The workbook gives no unit.", ["budget", 1450, 260, 0, "Brass strainer and fixing. Verify mesh and end connections."], ""],
+  ["mp41", "Plumbing · Valves & strainers", "Brass Strainer", "", "50 mm", "Nos.", "Counted per strainer. The workbook gives no unit.", ["budget", 2150, 320, 0, "Brass strainer and fixing. Verify mesh and end connections."], ""],
+  ["mp47", "Plumbing · Pipes", "SWR Pipe", "", "75 mm", "RMT", "", ["budget", 184.8, 49.35, 0, "Drain-pipe proxy from SSR 43.30 scaled from 110 mm. Includes the city allowance. Verify class, fittings and installation."], ""],
+  ["mp48", "Plumbing · Pipes", "SWR Pipe", "", "110 mm", "RMT", "", ["budget", 294.0, 49.35, 0, "Drain-pipe proxy from SSR 43.30. Includes the city allowance. Verify class, fittings and installation."], ""],
+  ["mp49", "Plumbing · Pipes", "SWR Pipe", "", "150 mm", "RMT", "", ["budget", 484.05, 49.35, 0, "Drain-pipe proxy from SSR 43.31. Uses the 160 mm benchmark for 150 mm. Includes the city allowance. Verify class, fittings and installation."], ""],
+  ["mp50", "Plumbing · Pipes", "SWR Pipe", "", "200 mm", "RMT", "", ["budget", 930.3, 49.35, 0, "Drain-pipe proxy from SSR 43.32. Includes the city allowance. Verify class, fittings and installation."], ""],
+  ["mp51", "Plumbing · Pipes", "SWR Pipe", "", "250 mm", "RMT", "", ["budget", 1802.85, 81.9, 0, "Drain-pipe proxy from SSR 43.33. Includes the city allowance. Verify class, fittings and installation."], ""],
+  ["mp52", "Plumbing · Pipes", "SWR Pipe", "", "300 mm", "RMT", "", ["budget", 2718.45, 114.45, 0, "Drain-pipe proxy from SSR 43.34. Uses the 315 mm benchmark for 300 mm. Includes the city allowance. Verify class, fittings and installation."], ""],
+  ["mp54", "Plumbing · Pipes", "Foamcore Pipe", "", "110 mm", "RMT", "", ["budget", 323.4, 49.35, 0, "Drain-pipe proxy from SSR 43.30. Assumes 10% more on the supply portion for foamcore. Includes the city allowance. Verify class, fittings and installation."], ""],
+  ["mp55", "Plumbing · Pipes", "Foamcore Pipe", "", "150 mm", "RMT", "", ["budget", 532.35, 49.35, 0, "Drain-pipe proxy from SSR 43.31. Uses the 160 mm benchmark for 150 mm. Assumes 10% more on the supply portion for foamcore. Includes the city allowance. Verify class, fittings and installation."], ""],
+  ["mp56", "Plumbing · Pipes", "Foamcore Pipe", "", "200 mm", "RMT", "", ["budget", 1023.75, 49.35, 0, "Drain-pipe proxy from SSR 43.32. Assumes 10% more on the supply portion for foamcore. Includes the city allowance. Verify class, fittings and installation."], ""],
+  ["mp57", "Plumbing · Pipes", "Foamcore Pipe", "", "250 mm", "RMT", "", ["budget", 1983.45, 81.9, 0, "Drain-pipe proxy from SSR 43.33. Assumes 10% more on the supply portion for foamcore. Includes the city allowance. Verify class, fittings and installation."], ""],
+  ["mp58", "Plumbing · Pipes", "Foamcore Pipe", "", "300 mm", "RMT", "", ["budget", 2990.4, 114.45, 0, "Drain-pipe proxy from SSR 43.34. Uses the 315 mm benchmark for 300 mm. Assumes 10% more on the supply portion for foamcore. Includes the city allowance. Verify class, fittings and installation."], ""],
+  ["mp610061", "Plumbing · Pipes", "PVC Pipe", "Open", "40 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 281.4, 194.25, 0, "Proxy based on SSR 42.93 including city adjustment. PVC uses 80% of the uPVC supply allowance."], ""],
+  ["mp610062", "Plumbing · Pipes", "PVC Pipe", "Open", "50 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 451.08, 194.25, 0, "Proxy based on SSR 42.94 including city adjustment. PVC uses 80% of the uPVC supply allowance."], ""],
+  ["mp610063", "Plumbing · Pipes", "PVC Pipe", "Open", "65 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 654.07, 217.56, 0, "Proxy based on SSR 42.94 including city adjustment. Larger sizes use estimated supply and labour factors. PVC uses 80% of the uPVC supply allowance."], ""],
+  ["mp610064", "Plumbing · Pipes", "PVC Pipe", "Open", "80 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 879.61, 242.81, 0, "Proxy based on SSR 42.94 including city adjustment. Larger sizes use estimated supply and labour factors. PVC uses 80% of the uPVC supply allowance."], ""],
+  ["mp610065", "Plumbing · Pipes", "PVC Pipe", "Open", "110 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 1443.46, 291.38, 0, "Proxy based on SSR 42.94 including city adjustment. Larger sizes use estimated supply and labour factors. PVC uses 80% of the uPVC supply allowance."], ""],
+  ["mp610161", "Plumbing · Pipes", "PVC Pipe", "Concealed", "40 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 281.4, 294.0, 0, "Proxy based on SSR 42.93 including city adjustment. PVC uses 80% of the uPVC supply allowance. Includes ₹95 per m before city adjustment for concealment. Check wall repairs separately."], ""],
+  ["mp610162", "Plumbing · Pipes", "PVC Pipe", "Concealed", "50 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 451.08, 294.0, 0, "Proxy based on SSR 42.94 including city adjustment. PVC uses 80% of the uPVC supply allowance. Includes ₹95 per m before city adjustment for concealment. Check wall repairs separately."], ""],
+  ["mp610163", "Plumbing · Pipes", "PVC Pipe", "Concealed", "65 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 654.07, 317.31, 0, "Proxy based on SSR 42.94 including city adjustment. Larger sizes use estimated supply and labour factors. PVC uses 80% of the uPVC supply allowance. Includes ₹95 per m before city adjustment for concealment. Check wall repairs separately."], ""],
+  ["mp610164", "Plumbing · Pipes", "PVC Pipe", "Concealed", "80 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 879.61, 342.56, 0, "Proxy based on SSR 42.94 including city adjustment. Larger sizes use estimated supply and labour factors. PVC uses 80% of the uPVC supply allowance. Includes ₹95 per m before city adjustment for concealment. Check wall repairs separately."], ""],
+  ["mp610165", "Plumbing · Pipes", "PVC Pipe", "Concealed", "110 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 1443.46, 391.12, 0, "Proxy based on SSR 42.94 including city adjustment. Larger sizes use estimated supply and labour factors. PVC uses 80% of the uPVC supply allowance. Includes ₹95 per m before city adjustment for concealment. Check wall repairs separately."], ""],
+  ["mp611061", "Plumbing · Pipes", "CPVC Pipe", "Open", "40 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["pwd", "42.59", 539, 185, "Exposed pipe and fittings. Check series and pressure class.", false], ""],
+  ["mp611062", "Plumbing · Pipes", "CPVC Pipe", "Open", "50 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["pwd", "42.60", 741, 185, "Exposed pipe and fittings. Check series and pressure class.", false], ""],
+  ["mp611063", "Plumbing · Pipes", "CPVC Pipe", "Open", "65 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 846.51, 217.56, 0, "Proxy based on SSR 42.60 including city adjustment. Larger sizes use estimated supply and labour factors."], ""],
+  ["mp611064", "Plumbing · Pipes", "CPVC Pipe", "Open", "80 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 1138.41, 242.81, 0, "Proxy based on SSR 42.60 including city adjustment. Larger sizes use estimated supply and labour factors."], ""],
+  ["mp611065", "Plumbing · Pipes", "CPVC Pipe", "Open", "110 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 1868.16, 291.38, 0, "Proxy based on SSR 42.60 including city adjustment. Larger sizes use estimated supply and labour factors."], ""],
+  ["mp611161", "Plumbing · Pipes", "CPVC Pipe", "Concealed", "40 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 371.7, 294.0, 0, "Proxy based on SSR 42.59 including city adjustment. Includes ₹95 per m before city adjustment for concealment. Check wall repairs separately."], ""],
+  ["mp611162", "Plumbing · Pipes", "CPVC Pipe", "Concealed", "50 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 583.8, 294.0, 0, "Proxy based on SSR 42.60 including city adjustment. Includes ₹95 per m before city adjustment for concealment. Check wall repairs separately."], ""],
+  ["mp611163", "Plumbing · Pipes", "CPVC Pipe", "Concealed", "65 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 846.51, 317.31, 0, "Proxy based on SSR 42.60 including city adjustment. Larger sizes use estimated supply and labour factors. Includes ₹95 per m before city adjustment for concealment. Check wall repairs separately."], ""],
+  ["mp611164", "Plumbing · Pipes", "CPVC Pipe", "Concealed", "80 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 1138.41, 342.56, 0, "Proxy based on SSR 42.60 including city adjustment. Larger sizes use estimated supply and labour factors. Includes ₹95 per m before city adjustment for concealment. Check wall repairs separately."], ""],
+  ["mp611165", "Plumbing · Pipes", "CPVC Pipe", "Concealed", "110 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 1868.16, 391.12, 0, "Proxy based on SSR 42.60 including city adjustment. Larger sizes use estimated supply and labour factors. Includes ₹95 per m before city adjustment for concealment. Check wall repairs separately."], ""],
+  ["mp612061", "Plumbing · Pipes", "UPVC Pipe", "Open", "40 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["pwd", "42.93", 520, 185, "Exposed pipe and fittings. Check series and pressure class.", false], ""],
+  ["mp612062", "Plumbing · Pipes", "UPVC Pipe", "Open", "50 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["pwd", "42.94", 722, 185, "Exposed pipe and fittings. Check series and pressure class.", false], ""],
+  ["mp612063", "Plumbing · Pipes", "UPVC Pipe", "Open", "65 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 817.58, 217.56, 0, "Proxy based on SSR 42.94 including city adjustment. Larger sizes use estimated supply and labour factors."], ""],
+  ["mp612064", "Plumbing · Pipes", "UPVC Pipe", "Open", "80 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 1099.51, 242.81, 0, "Proxy based on SSR 42.94 including city adjustment. Larger sizes use estimated supply and labour factors."], ""],
+  ["mp612065", "Plumbing · Pipes", "UPVC Pipe", "Open", "110 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 1804.32, 291.38, 0, "Proxy based on SSR 42.94 including city adjustment. Larger sizes use estimated supply and labour factors."], ""],
+  ["mp612161", "Plumbing · Pipes", "UPVC Pipe", "Concealed", "40 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 351.75, 294.0, 0, "Proxy based on SSR 42.93 including city adjustment. Includes ₹95 per m before city adjustment for concealment. Check wall repairs separately."], ""],
+  ["mp612162", "Plumbing · Pipes", "UPVC Pipe", "Concealed", "50 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 563.85, 294.0, 0, "Proxy based on SSR 42.94 including city adjustment. Includes ₹95 per m before city adjustment for concealment. Check wall repairs separately."], ""],
+  ["mp612163", "Plumbing · Pipes", "UPVC Pipe", "Concealed", "65 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 817.58, 317.31, 0, "Proxy based on SSR 42.94 including city adjustment. Larger sizes use estimated supply and labour factors. Includes ₹95 per m before city adjustment for concealment. Check wall repairs separately."], ""],
+  ["mp612164", "Plumbing · Pipes", "UPVC Pipe", "Concealed", "80 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 1099.51, 342.56, 0, "Proxy based on SSR 42.94 including city adjustment. Larger sizes use estimated supply and labour factors. Includes ₹95 per m before city adjustment for concealment. Check wall repairs separately."], ""],
+  ["mp612165", "Plumbing · Pipes", "UPVC Pipe", "Concealed", "110 mm", "RMT", "Sizes are shared across the listed types. Check availability and specification before quoting.", ["budget", 1804.32, 391.12, 0, "Proxy based on SSR 42.94 including city adjustment. Larger sizes use estimated supply and labour factors. Includes ₹95 per m before city adjustment for concealment. Check wall repairs separately."], ""],
+  ["mp68", "Plumbing · Holes & chambers", "Brick Hole", "", "Up to 300 mm", "Nos.", "", ["budget", 0, 200, 100, "One penetration. Other covers tools or core-cutting equipment. Confirm diameter, depth, access and site charges."], "core cutting"],
+  ["mp69", "Plumbing · Holes & chambers", "Brick Hole", "", "Above 300 mm", "Nos.", "", ["budget", 0, 400, 250, "One penetration. Other covers tools or core-cutting equipment. Confirm diameter, depth, access and site charges."], "core cutting"],
+  ["mp70", "Plumbing · Holes & chambers", "Concrete Hole", "", "Up to 300 mm", "Nos.", "", ["budget", 0, 400, 600, "One penetration. Other covers tools or core-cutting equipment. Confirm diameter, depth, access and site charges."], "core cutting"],
+  ["mp71", "Plumbing · Holes & chambers", "Concrete Hole", "", "Above 300 mm", "Nos.", "", ["budget", 0, 750, 1100, "One penetration. Other covers tools or core-cutting equipment. Confirm diameter, depth, access and site charges."], "core cutting"],
+  ["mp73", "Plumbing · Holes & chambers", "Chamber Making", "", "450 × 600 mm", "Nos.", "Chamber dimensions assumed in mm. Confirm depth and cover type.", ["pwd", "42.10", 13472, 1654, "Brick inspection chamber 600 × 450 mm, 900 mm deep with cover.", false], ""],
+  ["mp74", "Plumbing · Holes & chambers", "Chamber Making", "", "600 × 900 mm", "Nos.", "Chamber dimensions assumed in mm. Confirm depth and cover type.", ["pwd", "42.11", 19426.666666666668, 2516.0, "Scaled from 900 × 450 mm by plan area. Confirm depth, cover and wall details.", true], ""],
+  ["me3", "Electrical · Points & wiring", "5 A Light Point", "", "", "Nos.", "", ["electric", "1.7.17", 365, 140, "Point wiring with switch and accessories, excluding light fitting."], "light point 5 amp"],
+  ["me7", "Electrical · Points & wiring", "15 A Power Point", "", "", "Nos.", "", ["budget", 710, 290, 0, "Power point allowance. Check accessories and actual wiring scope."], "power socket 15 amp"],
+  ["me1100", "Electrical · Points & wiring", "Main Wire", "Single Phase", "1.5 mm²", "RMT", "The rate covers one complete run. Do not multiply the length by conductor count.", ["budget", 35, 12, 0, "Per route metre in existing conduit. Pricing allowance assumes two conductors. Check actual cable and scope."], "1 phase mains wiring"],
+  ["me1101", "Electrical · Points & wiring", "Main Wire", "Single Phase", "2.5 mm²", "RMT", "The rate covers one complete run. Do not multiply the length by conductor count.", ["electric", "1.3.2", 62, 12, "Two 2.5 mm² copper conductors in existing conduit per metre of route."], "1 phase mains wiring"],
+  ["me1102", "Electrical · Points & wiring", "Main Wire", "Single Phase", "4 mm²", "RMT", "The rate covers one complete run. Do not multiply the length by conductor count.", ["budget", 83, 16, 0, "Per route metre in existing conduit. Pricing allowance assumes two conductors. Check actual cable and scope."], "1 phase mains wiring"],
+  ["me1103", "Electrical · Points & wiring", "Main Wire", "Single Phase", "6 mm²", "RMT", "The rate covers one complete run. Do not multiply the length by conductor count.", ["budget", 125, 20, 0, "Per route metre in existing conduit. Pricing allowance assumes two conductors. Check actual cable and scope."], "1 phase mains wiring"],
+  ["me1110", "Electrical · Points & wiring", "Main Wire", "Three Phase", "1.5 mm²", "RMT", "The rate covers one complete run. Do not multiply the length by conductor count.", ["budget", 70, 18.0, 0, "Per route metre in existing conduit. Pricing allowance assumes four conductors. Check actual cable and scope."], "3 phase mains wiring"],
+  ["me1111", "Electrical · Points & wiring", "Main Wire", "Three Phase", "2.5 mm²", "RMT", "The rate covers one complete run. Do not multiply the length by conductor count.", ["budget", 104, 19.5, 0, "Per route metre in existing conduit. Pricing allowance assumes four conductors. Check actual cable and scope."], "3 phase mains wiring"],
+  ["me1112", "Electrical · Points & wiring", "Main Wire", "Three Phase", "4 mm²", "RMT", "The rate covers one complete run. Do not multiply the length by conductor count.", ["budget", 166, 24.0, 0, "Per route metre in existing conduit. Pricing allowance assumes four conductors. Check actual cable and scope."], "3 phase mains wiring"],
+  ["me1113", "Electrical · Points & wiring", "Main Wire", "Three Phase", "6 mm²", "RMT", "The rate covers one complete run. Do not multiply the length by conductor count.", ["budget", 250, 30.0, 0, "Per route metre in existing conduit. Pricing allowance assumes four conductors. Check actual cable and scope."], "3 phase mains wiring"],
+  ["me1800", "Electrical · Breakers & fittings", "Circuit DB MCB Fitting", "Single Pole", "10 A", "Nos.", "Ratings are shared across the listed pole counts. Confirm the specified device before quoting.", ["budget", 180, 70, 0, "Allowance for one MCB in an existing board. Check manufacturer and breaking capacity."], "SP 1 pole breaker"],
+  ["me1801", "Electrical · Breakers & fittings", "Circuit DB MCB Fitting", "Single Pole", "16 A", "Nos.", "Ratings are shared across the listed pole counts. Confirm the specified device before quoting.", ["budget", 180, 70, 0, "Allowance for one MCB in an existing board. Check manufacturer and breaking capacity."], "SP 1 pole breaker"],
+  ["me1802", "Electrical · Breakers & fittings", "Circuit DB MCB Fitting", "Single Pole", "20 A", "Nos.", "Ratings are shared across the listed pole counts. Confirm the specified device before quoting.", ["budget", 180, 70, 0, "Allowance for one MCB in an existing board. Check manufacturer and breaking capacity."], "SP 1 pole breaker"],
+  ["me1810", "Electrical · Breakers & fittings", "Circuit DB MCB Fitting", "Double Pole", "10 A", "Nos.", "Ratings are shared across the listed pole counts. Confirm the specified device before quoting.", ["electric", "5.3.7", 510, 90, "Double-pole MCB in an existing distribution board. Confirm the specified model."], "DP 2 pole breaker"],
+  ["me1811", "Electrical · Breakers & fittings", "Circuit DB MCB Fitting", "Double Pole", "16 A", "Nos.", "Ratings are shared across the listed pole counts. Confirm the specified device before quoting.", ["electric", "5.3.7", 510, 90, "Double-pole MCB in an existing distribution board. Confirm the specified model."], "DP 2 pole breaker"],
+  ["me1812", "Electrical · Breakers & fittings", "Circuit DB MCB Fitting", "Double Pole", "20 A", "Nos.", "Ratings are shared across the listed pole counts. Confirm the specified device before quoting.", ["electric", "5.3.7", 510, 90, "Double-pole MCB in an existing distribution board. Confirm the specified model."], "DP 2 pole breaker"],
+  ["me1820", "Electrical · Breakers & fittings", "Circuit DB MCB Fitting", "Triple Pole", "10 A", "Nos.", "Ratings are shared across the listed pole counts. Confirm the specified device before quoting.", ["budget", 950, 130, 0, "Allowance for one MCB in an existing board. Check manufacturer and breaking capacity."], "TP 3 pole breaker"],
+  ["me1821", "Electrical · Breakers & fittings", "Circuit DB MCB Fitting", "Triple Pole", "16 A", "Nos.", "Ratings are shared across the listed pole counts. Confirm the specified device before quoting.", ["budget", 950, 130, 0, "Allowance for one MCB in an existing board. Check manufacturer and breaking capacity."], "TP 3 pole breaker"],
+  ["me1822", "Electrical · Breakers & fittings", "Circuit DB MCB Fitting", "Triple Pole", "20 A", "Nos.", "Ratings are shared across the listed pole counts. Confirm the specified device before quoting.", ["budget", 950, 130, 0, "Allowance for one MCB in an existing board. Check manufacturer and breaking capacity."], "TP 3 pole breaker"],
+  ["me1830", "Electrical · Breakers & fittings", "Circuit DB MCB Fitting", "4 Pole", "10 A", "Nos.", "Ratings are shared across the listed pole counts. Confirm the specified device before quoting.", ["budget", 1260, 160, 0, "Allowance for one MCB in an existing board. Check manufacturer and breaking capacity."], "FP four pole breaker"],
+  ["me1831", "Electrical · Breakers & fittings", "Circuit DB MCB Fitting", "4 Pole", "16 A", "Nos.", "Ratings are shared across the listed pole counts. Confirm the specified device before quoting.", ["budget", 1260, 160, 0, "Allowance for one MCB in an existing board. Check manufacturer and breaking capacity."], "FP four pole breaker"],
+  ["me1832", "Electrical · Breakers & fittings", "Circuit DB MCB Fitting", "4 Pole", "20 A", "Nos.", "Ratings are shared across the listed pole counts. Confirm the specified device before quoting.", ["budget", 1260, 160, 0, "Allowance for one MCB in an existing board. Check manufacturer and breaking capacity."], "FP four pole breaker"],
+  ["me35", "Electrical · Breakers & fittings", "Concealed Panel Fixing", "", "", "Nos.", "", ["budget", 1450, 700, 0, "Recessed panel enclosure and fixing. Excludes breakers and circuits. Check way count."], ""],
+  ["me37", "Electrical · Breakers & fittings", "Fan Fixing", "", "", "Nos.", "", ["electric", "2.10-1", 1848, 330, "Includes the ceiling fan and fixing. Adjust if the fan is supplied by the client."], ""],
+  ["me39", "Electrical · Breakers & fittings", "Tube / Light Fixing", "", "", "Nos.", "", ["electric", "2.1.1 + 8-2-8", 326, 110, "Includes batten and tube. Verify the selected luminaire."], ""],
+  ["me41", "Electrical · Breakers & fittings", "Exhaust Fan Fixing", "", "", "Nos.", "", ["electric", "2.10.15", 2035, 395, "Includes exhaust fan and fixing. Check opening and fan model."], "exaust"],
+  ["me45", "Electrical · Cabling & earthing", "CAT 6 Wire", "", "", "RMT", "", ["budget", 65, 12, 0, "CAT 6 UTP allowance based on an Ahmednagar listing. Terminations and testing are extra."], "cat6 data lan network"],
+  ["me51", "Electrical · Cabling & earthing", "Earthing Work", "", "", "RMT", "", ["budget", 80, 30, 0, "Only the measured earthing conductor run. Excludes electrodes, pits and testing."], ""],
+  ["me57", "Electrical · Cabling & earthing", "Armoured Cable Fixing", "", "1.5 mm² × 2 Core", "RMT", "Cable size and core count follow the workbook as one paired option.", ["budget", 72, 15, 0, "Supply and fixing per route metre. Confirm conductor material and cable grade. Excludes glands and termination."], "armored cable 1.5 x 2 core"],
+  ["me58", "Electrical · Cabling & earthing", "Armoured Cable Fixing", "", "2.5 mm² × 2 Core", "RMT", "Cable size and core count follow the workbook as one paired option.", ["budget", 105, 16, 0, "Supply and fixing per route metre. Confirm conductor material and cable grade. Excludes glands and termination."], "armored cable 2.5 x 2 core"],
+  ["me59", "Electrical · Cabling & earthing", "Armoured Cable Fixing", "", "4 mm² × 4 Core", "RMT", "Cable size and core count follow the workbook as one paired option.", ["budget", 165, 20, 0, "Supply and fixing per route metre. Confirm conductor material and cable grade. Excludes glands and termination."], "armored cable 4 x 4 core"],
+  ["me60", "Electrical · Cabling & earthing", "Armoured Cable Fixing", "", "6 mm² × 4 Core", "RMT", "Cable size and core count follow the workbook as one paired option.", ["budget", 225, 23, 0, "Supply and fixing per route metre. Confirm conductor material and cable grade. Excludes glands and termination."], "armored cable 6 x 4 core"],
+  ["me61", "Electrical · Cabling & earthing", "Armoured Cable Fixing", "", "10 mm² × 4 Core", "RMT", "Cable size and core count follow the workbook as one paired option.", ["budget", 360, 30, 0, "Supply and fixing per route metre. Confirm conductor material and cable grade. Excludes glands and termination."], "armored cable 10 x 4 core"],
+  ["me62", "Electrical · Cabling & earthing", "Armoured Cable Fixing", "", "16 mm² × 4 Core", "RMT", "Cable size and core count follow the workbook as one paired option.", ["budget", 540, 38, 0, "Supply and fixing per route metre. Confirm conductor material and cable grade. Excludes glands and termination."], "armored cable 16 x 4 core"]].map(([id,category,work,kind,size,u,note,rate,alias])=>{
+  const [basis,...p]=rate;
+  if(basis==='pwd')cityPrices[id]=schedule(...p);
+  else if(basis==='electric'){
+    const [ref,base,lab,scope]=p;
+    cityPrices[id]=unitBasis(base*areaFactor,lab*areaFactor,0,'Electrical estimate',
+      'PWD Electrical 2022–23 item '+ref+' with a 5% city allowance. The labour share is estimated. '+scope);
+  }else{
+    const [mat,lab,other,scope]=p;
+    cityPrices[id]=unitBasis(mat+lab+other,lab,other,'Budget estimate',scope);
+  }
+  mepAliases[id]=alias;
+  return [id,category,work,kind,size,u,note];
+});
+function mepSources(){
+ return `<details class="basisNote"><summary>How the MEP rates were estimated</summary>
+  <p>The client workbook lists items and specifications without prices. The editable rates assume supply and fitting unless the item note states otherwise. For client-supplied equipment, check the breakdown and remove any supply cost already paid.</p>
+  <p>Plumbing benchmarks use the <a target="_blank" rel="noopener noreferrer" href="https://pwd.maharashtra.gov.in/en/publication/state-schedule-of-rate-2022-2023/">Maharashtra PWD 2022–23 schedule</a> with 5% for Ahilyanagar city. The schedule allows for overhead and profit and excludes GST. Avoid adding the same markup twice.</p>
+  <p>Electrical estimates use published PWD base prices from a <a target="_blank" rel="noopener noreferrer" href="https://cdnbbsr.s3waas.gov.in/s3186fb23a33995d91ce3c2212189178c8/uploads/2025/09/202509171251933453.pdf#page=12">Zilla Parishad Solapur rate analysis</a> with a 5% city allowance. Equipment, labour and other cost splits are estimates. Budget estimates use approximate allowances, not supplier quotations. Verify prices, sizes and scope before quoting.</p>
+  <div class="rateLinks"><a href="https://dir.indiamart.com/ahmednagar/ball-valves.html" target="_blank" rel="noopener noreferrer">Valves</a>
+  <a href="https://dir.indiamart.com/ahmednagar/toilet-fittings.html" target="_blank" rel="noopener noreferrer">Sanitary fittings</a>
+  <a href="https://dir.indiamart.com/ahmednagar/miniature-circuit-breaker.html" target="_blank" rel="noopener noreferrer">MCBs</a>
+  <a href="https://dir.indiamart.com/ahmednagar/armoured-cables.html" target="_blank" rel="noopener noreferrer">Cables</a>
+  <a href="https://www.indiamart.com/vaishnavielectricalsahmednagar/electric-cables.html" target="_blank" rel="noopener noreferrer">CAT 6</a></div>
+  <p>Shared sizes are listed for all matching types. Confirm product availability and project specifications. These dropdowns are for estimating only. The repeated 6 mm² size appears once per phase. Electrical row 9 has a unit but no item name. Standard and Residential start with the same prices. Premium starts 12% higher.</p>
+ </details>`;
+}
+function mepLength(run){
+  const count=+run.count,length=+run.length;
+  if(!Number.isSafeInteger(count)||count<1||!(length>0)||!Number.isFinite(length))return '';
+  const q=length*count*(run.unit==='ft' ? 0.3048 : 1);
+  return Number.isFinite(q)&&q>0?+q.toPrecision(14):'';
+}
+function updateLength(k,v){
+  const W=S.W,m=W.run;
+  if(k==='unit'&&m.unit!==v&&m.length!==''&&Number.isFinite(+m.length)){
+    m.length=+(m.length*(v==='ft'?1/.3048:.3048)).toPrecision(14);
+  }
+  m[k]=v;W.vals.Q=mepLength(m);
+  if(k==='unit'){render();return}
+  const out=$('#mepLength');
+  if(out)out.textContent=lengthSummary(m);
+  showRes();
+}
+function lengthSummary(m){
+  const q=mepLength(m);
+  return q===''?'':qtyDisplay(+m.length)+' '+m.unit+' × '+ +m.count+' = '+qtyDisplay(q)+' RMT';
+}
+function mepMeasures(a,W){
+  if(a.u==='Nos.')return `<label>Quantity (Nos.)<input id="specQ" type="number" min="1" step="1" inputmode="numeric" value="${esc(W.vals.N)}" oninput="S.W.vals.N=this.value;showRes()"></label></div>`;
+  const m=W.run??={unit:'m',length:W.vals.Q,count:1};
+  W.vals.Q=mepLength(m);
+  return `<label>Length unit${sel('lengthUnit',[['m','Metres'],['ft','Feet']],m.unit,"updateLength('unit',this.value)")}</label></div>
+    <div class="specFields">
+      <label>Length per run (${m.unit})<input id="specQ" type="number" min="0" step="any" inputmode="decimal" value="${esc(m.length)}" oninput="updateLength('length',this.value)"></label>
+      <label>Identical runs<input id="runCount" type="number" min="1" step="1" inputmode="numeric" value="${esc(m.count)}" oninput="updateLength('count',this.value)"></label>
+    </div><p class="mu" id="mepLength" aria-live="polite">${lengthSummary(m)}</p>`;
+}
+
+const interiorRows=[["in3", "False Ceiling", "False Ceiling", "Gypsum", "", "sqM", "This rate includes painting and mounting. Check for overlap before adding separate work."],
+  ["in4", "False Ceiling", "False Ceiling", "PVC", "", "sqM", ""],
+  ["in5", "False Ceiling", "False Ceiling", "Grid Ceiling", "", "sqM", ""],
+  ["in16", "Internal Paint", "Internal Paint", "Royale", "", "sqM", ""],
+  ["in17", "Internal Paint", "Internal Paint", "Plastic", "", "sqM", ""],
+  ["in18", "Internal Paint", "Internal Paint", "Stucco", "", "sqM", ""],
+  ["in19", "Internal Paint", "Internal Paint", "Epoxy", "", "sqM", ""],
+  ["in20", "Internal Paint", "Internal Paint", "Lustre", "", "sqM", ""],
+  ["in21", "Internal Paint", "Internal Paint", "Satin", "", "sqM", "The starting rate uses a plastic emulsion proxy. Check the satin finish quote."],
+  ["in22", "Internal Paint", "Internal Paint", "Oil Paint", "", "sqM", ""],
+  ["in25", "Polish", "Polish", "PU", "", "sqM", ""],
+  ["in26", "Polish", "Polish", "DUCO", "", "sqM", ""],
+  ["in27", "Polish", "Polish", "Melamine", "", "sqM", ""],
+  ["in31", "Gypsum Mounting", "Gypsum Mounting", "", "", "sqM", "Mounting labour only. Confirm the scope before quoting. Do not add this again where fixing is included in a ceiling rate."]];
+function finishAllowance(perFoot,share,source,scope){
+  return unitBasis(perFoot*sqft,perFoot*sqft*share,0,source,
+    scope+' Allowance of ₹'+perFoot+' per sq ft. Labour share assumed at '+Math.round(100*share)+'%. Verify with the supplier.');
+}
+Object.assign(cityPrices,{
+ in3:schedule('38.51',1769,975,'12.5 mm gypsum board on suspended GI framing with joint finishing and painting. Avoid charging again for included work.'),
+ in4:finishAllowance(80,.35,'Local listing','PVC ceiling based on the Ahilyanagar listing. Confirm framing and installation.'),
+ in5:schedule('38.52',2568,878,'600 × 600 modular ceiling with mineral fibre panels and aluminium grid. Confirm panel specification.'),
+ in16:schedule('36.21',275,136,'Royale Luxury Emulsion system including surface preparation, primer and putty.'),
+ in17:schedule('36.12',80,24,'Two coats of plastic emulsion. Excludes primer.'),
+ in18:finishAllowance(180,.50,'Budget estimate','Basic decorative stucco at the lower end of the published Indian range. Verify finish samples and surface preparation.'),
+ in19:finishAllowance(45,.40,'Budget estimate','Epoxy wall coating based on an Indian service listing. Confirm thickness and primer. Excludes flooring.'),
+ in20:schedule('35.23',216,69,'Pearl or lustre finish. Confirm specified product.'),
+ in21:schedule('36.14',135,41,'Three-coat plastic emulsion on new walls, excluding primer, used as a satin emulsion proxy. Confirm the actual satin product.',0,true),
+ in22:schedule('35.12',101,44,'Two coats of flat oil paint on plaster. Excludes primer.'),
+ in25:finishAllowance(105,.45,'Budget estimate','Interior PU finish. Midpoint of the Asian Paints range for finished wood surfaces.'),
+ in26:finishAllowance(130,.45,'Budget estimate','Duco finish. Midpoint of the Asian Paints range for finished wood surfaces.'),
+ in27:finishAllowance(42.5,.45,'Budget estimate','Melamine finish. Midpoint of the Asian Paints range for finished wood surfaces.'),
+ in31:schedule('38.51 labour only',975,975,'Provisional mounting allowance using labour for gypsum board ceiling work. No boards or framing included. Confirm scope before use.',0,true)
+});
+function interiorSources(){
+ return `<details class="basisNote"><summary>How the Interior rates were estimated</summary>
+ <p>The workbook gives areas in square feet and contains no prices. The library uses ₹ per sqM. One sq ft equals 0.09290304 sqM. Rates cover one completed finish, so enter each surface once.</p>
+ <p><a href="https://pwd.maharashtra.gov.in/en/publication/state-schedule-of-rate-2022-2023/" target="_blank" rel="noopener noreferrer">Maharashtra PWD 2022–23</a> references include the 5% corporation adjustment for Ahilyanagar city. Completed schedule prices already allow for overhead and profit and exclude GST. Check the selected work in Calculate for inclusions and assumptions.</p>
+ <p>Other rates are estimates based on listings or published ranges. These use no additional city adjustment. The material and labour split is approximate. Verify local supply, preparation, fitting, taxes and extra coats before quoting.</p>
+ <div class="rateLinks">
+ <a href="https://dir.indiamart.com/ahmednagar/false-ceiling.html" target="_blank" rel="noopener noreferrer">Ahilyanagar PVC ceiling</a>
+ <a href="https://www.asianpaints.com/blogs/melamine-polish-guide.html" target="_blank" rel="noopener noreferrer">Wood finishes</a>
+ <a href="https://stuccopaintart.com/stucco-paint-price-in-india/" target="_blank" rel="noopener noreferrer">Stucco</a>
+ <a href="https://m.indiamart.com/impcat/epoxy-wall-coating-services.html" target="_blank" rel="noopener noreferrer">Epoxy walls</a></div>
+ <p>Standard and Residential start at the same price. Premium starts 12% higher. Each list is independent of Civil rates.</p></details>`;
+}
+
+// A spreadsheet item may span many rows. Its type and size columns are
+// independent option lists, not row-by-row matches. Preserve existing IDs.
+function expandItemRows(rows){
+  const groups=new Map(), expanded=[];
+  for(const row of rows){
+    const key=JSON.stringify([row[1],row[2]]);
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(row);
+  }
+  for(const group of groups.values()){
+    const values=k=>[...new Set(group.map(r=>r[k]).filter(Boolean))];
+    const types=values(3),sizes=values(4);
+    for(const type of types.length?types:['']){
+      const source=group.find(r=>r[3]===type);
+      for(const size of sizes.length?sizes:['']){
+        const existing=group.find(r=>r[3]===type&&r[4]===size);
+        if(existing){expanded.push(existing);continue}
+        const row=[...source];
+        row[0]=source[0]+'s'+size.replace(/[^0-9a-z]+/gi,'x');
+        row[4]=size;
+        // A new combination starts at its type's rate and is editable independently.
+        cityPrices[row[0]]={...cityPrices[source[0]]};
+        expanded.push(row);
+      }
+    }
+  }
+  return expanded;
+}
+
+const civilSourceRows=[
+  ["cv1r3", "Earthwork", "Demolition of Existing Structures", "", "", "sqM", ""],
+  ["cv1r5", "Earthwork", "Removal of Debris", "", "", "sqM", ""],
+  ["cv1r7", "Earthwork", "Site Cleaning & Levelling", "", "", "sqM", ""],
+  ["cv1r9", "Earthwork", "Murum Excavation", "By JCB", "", "CuM", ""],
+  ["cv1r10", "Earthwork", "Murum Excavation", "By Pokland", "", "CuM", ""],
+  ["cv1r12", "Earthwork", "Murum Refilling & Levelling", "", "", "CuM", "Unit assumed from the adjacent earthwork row. Confirm CuM before quoting."],
+  ["cv1r14", "Earthwork", "Anti-termite Treatment", "", "", "sqM", ""],
+  ["cv1r16", "Earthwork", "Breaking of Hard Strata", "", "", "CuM", ""],
+  ["cv1r18", "Earthwork", "Murum Back Filling", "", "", "CuM", ""],
+  ["cv2r2", "RCC", "Friction Pile", "", "", "CuM", ""],
+  ["cv2r4", "RCC", "End Bearing Pile", "", "", "CuM", ""],
+  ["cv2r8", "RCC", "RCC Pile Cap", "", "", "CuM", ""],
+  ["cv2r10", "RCC", "RCC Tank", "Per litre", "", "L", ""],
+  ["cv2r13", "RCC", "Plumb Concrete", "", "", "CuM", ""],
+  ["cv3r4", "Masonry", "Rubble Masonry", "", "", "CuM", ""],
+  ["cv4r3", "Plaster", "External Plaster", "Sand faced, double coat", "", "sqM", ""],
+  ["cv4r5", "Plaster", "Internal Plaster", "Neeru Plaster", "", "sqM", ""],
+  ["cv4r6", "Plaster", "Internal Plaster", "Cement Finish Plaster", "", "sqM", ""],
+  ["cv5r3", "Tiling & Stone", "Tile Fixing for Floor", "Vitrified Tile", "600 × 600", "sqM", ""],
+  ["cv5r4", "Tiling & Stone", "Tile Fixing for Floor", "Vitrified Tile", "1200 × 1800", "sqM", ""],
+  ["cv5r5", "Tiling & Stone", "Tile Fixing for Floor", "Vitrified Tile", "600 × 1200", "sqM", ""],
+  ["cv5r6", "Tiling & Stone", "Tile Fixing for Floor", "Vitrified Tile", "800 × 1600", "sqM", ""],
+  ["cv5r15", "Tiling & Stone", "Tile Fixing for Dado", "Glazed Ceramic", "", "sqM", ""],
+  ["cv5r16", "Tiling & Stone", "Tile Fixing for Dado", "Porcelain", "300 × 600", "sqM", ""],
+  ["cv5r17", "Tiling & Stone", "Tile Fixing for Dado", "Porcelain", "600 × 600", "sqM", ""],
+  ["cv5r18", "Tiling & Stone", "Tile Fixing for Dado", "Porcelain", "600 × 1200", "sqM", ""],
+  ["cv5r19", "Tiling & Stone", "Tile Fixing for Dado", "Porcelain", "800 × 1600", "sqM", ""],
+  ["cv5r27", "Tiling & Stone", "Granite Flooring", "", "", "sqM", ""],
+  ["cv5r29", "Tiling & Stone", "Kota Flooring", "", "", "sqM", ""],
+  ["cv5r33", "Tiling & Stone", "Granite Dado", "", "", "RMT", ""],
+  ["cv5r35", "Tiling & Stone", "Kota Dado", "", "", "RMT", "Unit assumed from Granite Dado. Confirm RMT before quoting."],
+  ["cv5r37", "Tiling & Stone", "Granite Kitchen Otta", "", "", "RMT", "Finish with Facia Patti"],
+  ["cv5r40", "Tiling & Stone", "Wash Basin Granite Counter Fixing", "", "", "RMT", ""],
+  ["cv6r3", "Window & Door", "Window", "Aluminium Window", "", "sqM", ""],
+  ["cv6r4", "Window & Door", "Window", "UPVC Window", "", "sqM", ""],
+  ["cv6r5", "Window & Door", "Window", "MS Powder Coating", "", "sqM", ""],
+  ["cv7r3", "Fabrication & Railing", "Window Grill", "MS", "", "sqM", ""],
+  ["cv7r9", "Fabrication & Railing", "Compound Grill", "MS", "", "sqM", ""],
+  ["cv7r11", "Fabrication & Railing", "Entry Gate", "MS", "", "sqM", ""],
+  ["cv7r15", "Fabrication & Railing", "Staircase Railing", "MS Pipe Railing", "", "sqM", ""],
+  ["cv7r16", "Fabrication & Railing", "Staircase Railing", "SS 304 Railing", "", "sqM", ""],
+  ["cv7r19", "Fabrication & Railing", "Balcony Railing", "SS 304 Railing", "", "sqM", ""],
+  ["cv7r20", "Fabrication & Railing", "Balcony Railing", "Glass Railing", "", "sqM", ""],
+  ["cv7r21", "Fabrication & Railing", "Balcony Railing", "Glass + SS", "", "sqM", ""],
+  ["cv8r4", "Paint", "External Paint", "Texture Paint", "", "sqM", ""],
+  ["cv8r7", "Paint", "External Paint", "Apex Paint", "", "sqM", ""],
+  ["cv8r9", "Paint", "External Paint", "Weatherproof Exterior Paint", "", "sqM", ""],
+  ["cv8r13", "Paint", "Internal Paint", "OBD", "", "sqM", ""],
+  ["cv8r14", "Paint", "Internal Paint", "Luster Paint", "", "sqM", ""],
+  ["cv8r15", "Paint", "Internal Paint", "Oil Paint", "", "sqM", ""]
+];
+const civilSpecs=expandItemRows(civilSourceRows).map(createWorkSpec);
+function createWorkSpec([id,c,work,kind,size,u,note]){
+  const n=[work,kind,size].filter(Boolean).join(' – ');
+  for(const [t,label] of [['M','Material'],['L','Labour'],['O','Other']]){
+    const cost={k:id+t,n:n+' · '+label,u,t,v:cityPrices[id][t],demo:false,specId:id};
+    CK[cost.k]=cost;
+    CAT.push(cost);
+  }
+  return {id,c,work,kind,size,n,u,note,b:1,isRateSpec:true,customTrade:true,vars:[],
+    f:[[u==='Nos.'?'N':'Q','Quantity',u,1],['w','Material wastage','%',0],['fee','Overhead & profit','%',0]],
+    q:v=>u==='Nos.'?v.N:v.Q,oh:0,lines:id+'M:1*;'+id+'L:1;'+id+'O:1'};
+}
+ACT.push(...civilSpecs);
+
       let AK = Object.fromEntries(ACT.map((a) => [a.id, a]));
 
       const mk = (f) =>
         Object.fromEntries(
           CAT.filter((c) => !c.rmc).map((c) => [
             c.k,
-            { v: f(c), d: "2021-06-18" },
+            { v: f(c), d: c.specId ? "" : "2021-06-18" },
           ]),
         );
       let S = {
@@ -953,7 +1431,7 @@ nails|Nails|O|LS|25`;
             n: "Residential Project",
             d: "Copy of Standard – residential jobs",
           },
-          { id: "prem", n: "Premium Construction", d: "Standard +12% (demo)" },
+          { id: "prem", n: "Premium Construction", d: "Standard +12%" },
           {
             id: "cs",
             n: "Client-Specific Rates",
@@ -964,7 +1442,7 @@ nails|Nails|O|LS|25`;
         rates: {
           std: mk((c) => c.v),
           res: mk((c) => c.v),
-          prem: mk((c) => Math.round(c.v * 112) / 100),
+          prem: mk((c) => money2(c.v * 1.12)),
           cs: Object.fromEntries(
             ["cement", "metal", "csand"].map((k) => [
               k,
@@ -1111,6 +1589,7 @@ nails|Nails|O|LS|25`;
           oh = a.customTrade ? V.fee : typeof a.oh === "function" ? a.oh(vars) : a.oh,
           ohA = (sub * oh) / 100,
           tot = sub + ohA - ded;
+        if ((a.isRateSpec || a.quoted) && !miss.length && tot===0) miss.push(a.n);
         return {
           qty,
           rows,
@@ -1140,7 +1619,7 @@ nails|Nails|O|LS|25`;
             u: AK[a.aid].u,
             q: i.q,
             rate: r.unit,
-            amt: r.unit * i.q,
+            amt: paise(i.q===r.qty?r.total:r.unit*i.q),
             M: r.T.M * sc,
             L: r.T.L * sc,
             O: r.T.O * sc,
@@ -1166,7 +1645,8 @@ nails|Nails|O|LS|25`;
           O: s("O"),
           oh: s("oh"),
           ded: s("ded"),
-          total: s("amt"),
+          total: paise(s("amt")),
+          rounding: paise(s("amt")-["M","L","O","oh","ded"].reduce((n,k)=>n+paise(s(k)),0)),
           miss: it.some((i) => i.miss.length),
         };
       }
@@ -1177,8 +1657,8 @@ nails|Nails|O|LS|25`;
       }
 
       function today(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
-      const currencyNumber = new Intl.NumberFormat('en-IN',{useGrouping:false,maximumFractionDigits:2});
-      function paise(n){return Number(currencyNumber.format(n))}
+
+      function paise(n){return Number.isFinite(n)?Number(currencyNumber.format(+n.toPrecision(15))):n}
       function qtyDisplay(q){return +Number(q).toFixed(6)||Number(q)}
       function estData() {
         const p = E(),
@@ -1194,14 +1674,15 @@ nails|Nails|O|LS|25`;
         const t = [
           ["Materials", r.M],
           ["Labour", r.L],
-          [trade===1?"Other (water, machinery)":"Accessories", r.O],
+          [trade===1?"Other (incl. quoted work)":"Other", r.O],
           ["Overhead & profit", r.oh],
         ];
         if (r.ded) t.push(["Cement supplied by owner (deducted)", r.ded]);
+        if(r.rounding)t.push(["Rounding",r.rounding]);
         t.push(["GRAND TOTAL", r.total]);
         return {
           file: 'RateWise-'+tradeNames[trade].split(' ')[0]+'-Estimate-'+today(),
-          title: p.n+(trade===1?"":" (verify sample rates)"),
+          title: p.n,
           meta: [
             ["Rate list", pn(S.cp)],
             ["Date", today()],
@@ -1219,9 +1700,9 @@ nails|Nails|O|LS|25`;
           rows: it.map((i, x) => [
             x + 1,
             i.n,
-            qtyDisplay(i.q),
+            +i.q.toPrecision(15),
             i.u,
-            paise(i.rate),
+            +i.rate.toPrecision(15),
             paise(i.amt),
           ]),
           tot: t.map(([a, b]) => [a, paise(b)]),
@@ -1259,7 +1740,7 @@ nails|Nails|O|LS|25`;
         const xml=rows.map((values,i)=>'<row r="'+(i+1)+'" ht="18" customHeight="1">'+values.map((v,j)=>{
           if(v==null)return '';
           const ref=String.fromCharCode(65+j)+(i+1), numeric=typeof v==='number';
-          const style=i===4||i===0?1:i===rows.length-1?(numeric?5:1):numeric?(j===2?4:j===0?0:3):0;
+          const style=trade===2&&j===4&&numeric?3:i===4||i===0?1:i===rows.length-1?(numeric?5:1):numeric?(j===2?4:j===0?0:3):0;
           return '<c r="'+ref+'" s="'+style+'" t="'+(numeric?'n':'inlineStr')+'">'+(numeric?'<v>'+v+'</v>':'<is><t xml:space="preserve">'+txt(v)+'</t></is>')+'</c>';
         }).join('')+'</row>').join('');
         const book='application/vnd.openxmlformats-officedocument.spreadsheetml.';
@@ -1274,7 +1755,7 @@ nails|Nails|O|LS|25`;
       }
       function mkPdf(d){
         const pages=[];let body='', y=0;
-        const plain=v=>String(v).replace(/[–—]/g,'-').replace(/₹/g,'Rs. ').replace(/[^ -~]/g,'?');
+        const plain=v=>String(v).replace(/²/g,'2').replace(/×/g,'x').replace(/(\d)\s*x\s*(?=\d)/g,'$1 x ').replace(/[–—]/g,'-').replace(/₹/g,'Rs. ').replace(/[^ -~]/g,'?');
         const fmt=n=>Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:3});
         function label(x,top,t,size=10,font='F',width=0,white=false){
           const value=plain(t), safe=value.replace(/[()\\]/g,'\\$&');
@@ -1286,7 +1767,7 @@ nails|Nails|O|LS|25`;
           if(body)pages.push(body);
           body='';label(32,46,'RateWise',19,'B');label(32,68,d.title,14,'B');
           label(415,46,d.meta[1][1],10);label(32,86,'Rate list: '+plain(d.meta[0][1]).slice(0,74),10);
-          label(32,102,trade!==1?rateNote():'Starting rates: 18 Jun 2021 / RMC: 22 Dec 2026. Check inputs before quoting.',9);
+          label(32,102,trade!==1?rateNote().replace(/·/g,'|'):'Ahmednagar | PWD 2022-23 and estimates | Resources 2021 / RMC 2026. Verify rates.',9);
           band(116,'0.09 0.15 0.23');
           [38,65,269,328,407,485].forEach((x,i)=>label(x,131,d.head[i],9,'B',0,true));
           label(32,816,'RateWise    /    '+(pages.length+1),9);
@@ -1299,7 +1780,7 @@ nails|Nails|O|LS|25`;
           if(y+h>775)start();
           if(i%2===0)band(y-13,'0.94 0.96 0.97',h);
           label(38,y,r[0],9);lines.forEach((v,j)=>label(65,y+14*j,v,9));
-          label(318,y,String(r[2]),9,'M',58);label(328,y,r[3],9);
+          label(318,y,String(qtyDisplay(r[2])),9,'M',58);label(328,y,r[3],9);
           label(453,y,fmt(r[4]),9,'M',83);label(557,y,fmt(r[5]),9,'M',98);
           y+=h;
         });
@@ -1445,6 +1926,11 @@ nails|Nails|O|LS|25`;
         );
       }
       function render() {
+        if(!ACT.length){
+          $("#app").innerHTML='<div class="top"><h1><img id="civilThumb" alt="">'+esc(tradeNames[trade])+'</h1></div><div class="card" role="status"><b>No items added yet</b><p class="mu">There are no rates or work items in this section.</p></div>';
+          if(window.tradeImages&&$('#civilThumb'))$('#civilThumb').src=window.tradeImages[trade];
+          return;
+        }
         const t = [["1. Rates"], ["2. Calculate"], ["3. Estimate"]];
         $("#app").innerHTML =
           `<div class="top"><h1><img id="civilThumb" alt="">${tradeNames[trade]}</h1><div class="row" style="margin:0">${
@@ -1464,26 +1950,137 @@ nails|Nails|O|LS|25`;
         if (S.tab == 2) showRes();
         persist();
       }
+const componentLabels={M:'Material',L:'Labour',O:'Other'};
+function startingRate(a){
+  const b=cityPrices[a.id];
+  return `<details class="basisNote"><summary>${trade===1?'Ahmednagar reference':'Starting rate'} · ${INR(b.total)} / ${esc(a.u)} · ${b.tag}</summary>
+    <p>${esc(b.why)}</p><p>Reference split per ${esc(a.u)} · Material ${INR(b.M)} · Labour ${INR(b.L)} · Other ${INR(b.O)}. Component splits are estimates. Check before quoting.</p></details>`;
+}
+function sourcePanel(){
+  if(trade===2)return mepSources();
+  if(trade===3)return interiorSources();
+  return `<details class="basisNote"><summary>How the Ahmednagar rates were estimated</summary>
+    <p>The ${civilSpecs.length} work rates are editable starting points for projects inside Ahilyanagar Municipal Corporation. Select a work name to check its assumptions in Calculate. The unit rate includes the full cost before optional wastage and markup. Editing it scales the existing cost split proportionally. If the rate was zero, the reference split is used.</p>
+    <p><b>Schedule rates.</b> The <a target="_blank" rel="noopener noreferrer" href="https://pwd.maharashtra.gov.in/en/publication/state-schedule-of-rate-2022-2023/">Maharashtra PWD 2022–23 schedule</a> adds 5% to completed rates inside <a target="_blank" rel="noopener noreferrer" href="https://ahilyanagar.maharashtra.gov.in/en/municipal-administration/">corporation limits</a>. PWD benchmarks already allow for overhead and profit and exclude GST. Confirm rates outside city limits. The PWD estimate label means the specification or unit has been adapted.</p>
+    <p>Labour uses the schedule labour figure where available. Material is the remaining allowance, which can include indirect costs. Other covers separately identified plant or services. Confirm the split before adding wastage. The Premium list starts 12% higher.</p>
+    <p><b>Local references.</b> The 5% adjustment is not added to supplier prices. Indicative prices in square feet were converted using 1 sq ft = 0.09290304 sqM. Confirm installation, transport and tax with the supplier.</p>
+    <div class="rateLinks">
+    <a href="https://arsahomes.in/tools/construction-cost-calculator/ahmednagar/" target="_blank" rel="noopener noreferrer">Ahmednagar tile specification</a>
+    <a href="https://dir.indiamart.com/ahmednagar/vitrified-tiles.html" target="_blank" rel="noopener noreferrer">Tile listings</a>
+    <a href="https://m.indiamart.com/city/ahmednagar/window.html" target="_blank" rel="noopener noreferrer">uPVC windows</a>
+    <a href="https://www.indiamart.com/proddetail/ms-powder-coating-service-24826272848.html" target="_blank" rel="noopener noreferrer">MS coating</a>
+    <a href="https://m.justdial.com/jdmart/Ahmednagar/Czar-Clear-Tempered-Glass/jdm-1108430-ent-4-34014502" target="_blank" rel="noopener noreferrer">Glass railing</a></div>
+    <p><b>Budget estimates.</b> The <a href="https://kitnalagega.com/guides/5000-litre-rcc-underground-water-tank-cost-english" target="_blank" rel="noopener noreferrer">RCC tank</a> and <a href="https://interiorcalculator.com/calculators/demolition-cost-calculator" target="_blank" rel="noopener noreferrer">debris haulage</a> use illustrative India-wide budgets. Replace them with local quotes.</p>
+    <p>Existing resource and ready-mix prices are carried over from your project. Your edits apply to the selected rate list only.</p></details>`;
+}
+const baseGroups=[
+  ['Building materials','cement metal csand brick4 brick6 rubble steel block lime psand rmix rsand dust wire mesh chem chemg wpc bb'],
+  ['Ready-mix concrete','rmcM10 rmcM15 rmcM20 rmcM25 rmcM30 rmcM35 rmcM40'],
+  ['Finishes & fixtures','vtile atile kota gran grans door shut paver tremix lami fevi lip hw frame gear paint nosk nosg ewcm wbm'],
+  ['Concrete & steel labour','l_pcc l_ftg l_beam l_col l_raft l_wall l_slab l_chj l_cop l_steel'],
+  ['Masonry & finishing labour','l_sol l_brk l_brk6 l_blk l_pl l_vt l_at l_atd l_kota l_gran l_grans l_wp l_wat l_pav l_door ewcl'],
+  ['Water, machinery & sundries','wm100 wm200 w25 w50 cur nails']
+];
+function unitTotal(id){
+  return ['M','L','O'].reduce((n,t)=>n+S.rates[S.cp][id+t].v,0);
+}
+const costTypes=['M','L','O'];
+function splitValues(id){
+  return costTypes.map(t=>S.rates[S.cp][id+t].v);
+}
+function displayedRate(id){
+  return Number(unitTotal(id).toFixed(8));
+}
+// Keep a single unit rate in the editor. Split paise by largest remainder so
+// the estimator can still apply wastage only to the material portion.
+function allocateRate(id,value,weights){
+  const cents=Math.round(value*100);
+  if(!Number.isFinite(value)||value<0||!Number.isSafeInteger(cents)||Math.abs(cents/100-value)>1e-8)return false;
+  if(!weights.some(x=>x>0))weights=costTypes.map(t=>cityPrices[id][t]);
+  const sum=weights.reduce((a,b)=>a+b,0);
+  if(!Number.isFinite(sum)||sum<=0)return false;
+  const raw=weights.map(x=>cents*(x/sum)),parts=raw.map(Math.floor);
+  const order=[0,1,2].sort((a,b)=>(raw[b]-parts[b])-(raw[a]-parts[a]));
+  const remainder=cents-parts.reduce((a,b)=>a+b,0);
+  if(remainder<0||remainder>3)return false;
+  for(let i=0;i<remainder;i++)parts[order[i]]++;
+  const rates=S.rates[S.cp],prev=costTypes.map(t=>rates[id+t]);
+  costTypes.forEach((t,i)=>rates[id+t]={v:parts[i]/100,d:today()});
+  if(!Number.isFinite(projCalc(E()).total)){
+    costTypes.forEach((t,i)=>rates[id+t]=prev[i]);return false;
+  }
+  persist();return true;
+}
+function changeUnitRate(id,el){
+  const old=displayedRate(id),value=Number(el.value);
+  if(el.value!=='' && !el.validity?.badInput && value===old)return;
+  if(el.value==='' || el.validity?.badInput || !allocateRate(id,value,splitValues(id))){
+    el.value=old;return toast('Enter a non-negative rate with up to two decimal places.');
+  }
+  el.value=displayedRate(id);
+  const result=projCalc(E());
+  toast('<b>'+esc(AK[id].n)+'</b> · '+INR(old)+' → '+INR(value)+
+    (result.miss?'<br>Enter the missing rate to complete the estimate.':E().items.length?'<br>Estimate total '+INR(result.total):''));
+}
+function editCalculationRate(el){
+  const W=S.W,id=W.aid;
+  const valid=el.value!==''&&!el.validity?.badInput&&allocateRate(id,Number(el.value),W.priceWeights);
+  el.setAttribute('aria-invalid',String(!valid));
+  if(valid){
+    W.invalidRates.clear();
+    costTypes.forEach(t=>{
+      const input=$('#cost'+t);
+      if(input){input.value=specPrice(id+t);input.setAttribute('aria-invalid','false')}
+    });
+  }else W.invalidRates.add('unit');
+  showRes();
+}
+
+function rateInput(c){
+  const price=S.rates[S.cp][c.k]?.v;
+  const val=c.k==='tremix'&&!price?'':price??'';
+  return `<input class="r" type="number" min="0" inputmode="decimal" step="any" value="${esc(val)}" aria-label="Rate for ${esc(c.n)}" placeholder="Enter rate" onchange="setRate('${c.k}',this)">`;
+}
+function groupedRates(rows){
+  if(!rows.length)return '<p role="status">No matching rates. Clear the search or change the filter.</p>';
+  const keys=new Set(rows.map(c=>c.k)),seen=new Set();
+  const section=(heading,lines)=>lines.length?`<details open class="rateGroup"><summary>${esc(heading)} <small>${lines.length}</small></summary>${lines.join('')}</details>`:'';
+  const plain=c=>`<label class="baseRate"><span>${esc(c.n)}</span><small>₹ / ${esc(c.u)}</small>${rateInput(c)}</label>`;
+  const base=baseGroups.map(([heading,list])=>section(heading,list.split(' ').filter(k=>keys.has(k)).map(k=>{seen.add(k);return plain(CK[k])}))).join('');
+  const extra=section('Resources',rows.filter(c=>!c.specId&&!seen.has(c.k)).map(plain));
+  const activeSpecs=ACT.filter(a=>a.isRateSpec);
+  const cats=[...new Set(activeSpecs.map(a=>a.c))];
+  const work=cats.map(cat=>section(cat,activeSpecs.filter(a=>a.c===cat && ['M','L','O'].some(t=>keys.has(a.id+t))).map(a=>{
+    const part=S.rt?CK[a.id+S.rt]:null;
+    const input=part?rateInput(part):`<input class="r" type="number" min="0" inputmode="decimal" step="0.01" value="${displayedRate(a.id)}" aria-label="Unit rate for ${esc(a.n)}" placeholder="Enter rate" onchange="changeUnitRate('${a.id}',this)">`;
+    return `<div class="baseRate">
+      <button type="button" class="goSpec" title="Open in Calculate" onclick="showWork('${a.id}');document.querySelector('#app .tabs')?.scrollIntoView?.({block:'start'})">${esc(part?part.n:a.n)}</button>
+      <small>₹ / ${esc(a.u)}</small>${input}
+    </div>`;
+  }))).join('');
+  return base+extra+work;
+}
+
       function tab1() {
         const rows = CAT.filter(
           (c) =>
             !c.demo &&
-            (!S.rt || (S.rt == "RMC" ? c.rmc : c.t == S.rt)) &&
-            c.n.toLowerCase().includes(S.q.toLowerCase()),
+            (!S.rt || c.t === S.rt) &&
+            matchRate(c),
         );
-        return `<div class="card"><b>Step 1 – Check your rates.</b> Change any rate and your estimate updates by itself.<div class="row" style="margin-top:10px"><input id="qs" placeholder="${trade===1?'Search e.g. cement':trade===2?'Search e.g. pipe':'Search e.g. wardrobe'}" value="${esc(S.q)}" oninput="S.q=this.value;const p=this.selectionStart;render();const e=$('#qs');e.focus();e.setSelectionRange(p,p)"><div>${[
+        return `<div class="card"><b>Step 1 – Check your rates.</b> Edit a price to update your estimate. ${sourcePanel()}<div class="row" style="margin-top:10px"><input id="qs" aria-label="Filter rates" placeholder="${trade===1?'Filter rates, e.g. cement':trade===2?'Filter rates, e.g. valve':'Filter rates, e.g. gypsum'}" value="${esc(S.q)}" oninput="S.q=this.value;const p=this.selectionStart;render();const e=$('#qs');e.focus();e.setSelectionRange(p,p)"><div>${[
           ["", "All"],
           ["M", "Material"],
           ["L", "Labour"],
-          ["O", trade===1?"Other":"Accessories"],
-          ...(trade===1?[["RMC","Ready-mix concrete"]]:[]),
+          ["O", "Other"],
         ]
           .map(
             ([k, l]) =>
               `<button type="button" class="chip ${S.rt == k ? "on" : ""}" onclick="S.rt='${k}';render()">${l}</button>`,
           )
           .join("")}</div></div>
- <div class="tw"><table><tr><th>Item</th><th>Unit</th><th class="n">Rate (₹)</th></tr>${rows.map((c) => `<tr><td>${esc(c.n)}</td><td>per ${c.u}</td><td class="n"><input class="r" type="number" min="0" step="any" value="${(S.rates[S.cp][c.k] || { v: "" }).v}" aria-label="Rate for ${esc(c.n)}" placeholder="Enter rate" onchange="setRate('${c.k}',this)"></td></tr>`).join("")}</table></div></div>`;
+ <p class="mu">${S.rt?'Editing the '+componentLabels[S.rt].toLowerCase()+' portion only. Choose All to edit full work rates.':'One rate per unit. Editing a work rate keeps its cost split proportional.'}</p>
+ ${groupedRates(rows)}</div>`;
       }
       function setRate(k, el) {
         const v = +el.value,
@@ -1500,7 +2097,7 @@ nails|Nails|O|LS|25`;
         if(!Number.isFinite(a)){S.rates[S.cp][k]=cur;el.value=o;return toast('Rate is too large for the estimate.');}
         persist();
         toast(
-          `<b>${CK[k].n}</b>: ${o == null ? INR(v) : INR(o) + " → " + INR(v)}` +
+          `<b>${esc(CK[k].n)}</b>: ${o == null ? INR(v) : INR(o) + " → " + INR(v)}` +
             (E().items.length
               ? `<br>Estimate total: ${INR(b)} → ${INR(a)}`
               : ""),
@@ -1519,22 +2116,181 @@ nails|Nails|O|LS|25`;
           "New rate list created as a copy – edit its rates freely. Other lists stay unchanged.",
         );
       }
+function specGroup(a){return ACT.filter(x=>x.isRateSpec&&x.c===a.c&&x.work===a.work)}
+function chooseSpec(id){
+  const prev=S.W,a=AK[id];
+  if(!a?.isRateSpec || a.work!==AK[prev.aid].work)return;
+  initW(id);
+  if(a.u===AK[prev.aid].u){
+    S.W.vals={...prev.vals};
+    S.W.dims=prev.dims;
+    if(prev.measure)S.W.measure={...prev.measure};
+    if(prev.run)S.W.run={...prev.run};
+  }
+  render();
+}
+function specPrice(k){
+  const cur=S.rates[S.cp][k];
+  return cur?.v??'';
+}
+function priceSpec(t,el){
+  const W=S.W,k=W.aid+t,old=S.rates[S.cp][k],v=Number(el.value);
+  W.invalidRates??=new Set();
+  if(el.validity?.badInput || !Number.isFinite(v) || v<0){
+    W.invalidRates.add(t);
+  }else{
+    S.rates[S.cp][k]={v,d:el.value===''?'':today()};
+    if(!Number.isFinite(projCalc(E()).total)){
+      S.rates[S.cp][k]=old;W.invalidRates.add(t);
+    }else{
+      W.invalidRates.delete(t);persist();
+    }
+  }
+  el.setAttribute('aria-invalid',String(W.invalidRates.has(t)));
+  if(!W.invalidRates.has(t)){
+    W.invalidRates.delete('unit');
+    W.priceWeights=splitValues(W.aid);
+    const whole=$('#specUnit');
+    if(whole){whole.value=displayedRate(W.aid);whole.setAttribute('aria-invalid','false')}
+  }
+  showRes();
+}
+// Keep the quantity consumed by the common estimator in sqM for every input method.
+function measureInterior(m){
+  const count=Number(m.count),deduct=Number(m.deduct);
+  const pos=x=>Number.isFinite(+x)&&+x>0;
+  if(!Number.isSafeInteger(count)||count<=0)return {error:'Enter a positive whole number of identical surfaces or rooms.'};
+  if(m.deduct===''||!Number.isFinite(deduct)||deduct<0)return {error:'Enter zero or a positive area for deductions.'};
+  const required=m.mode==='area'?['area']:m.mode==='room'?['length','width','height']:['length','width'];
+  if(!required.every(k=>pos(m[k])))return {error:'Enter positive measurements for the selected surface.'};
+  const one=m.mode==='room'?2*(+m.length + +m.width)*m.height:m.mode==='area'?+m.area:m.length*m.width;
+  const gross=one*count,net=gross-deduct;
+  const q=net*(m.unit==='ft'?0.09290304:1);
+  if(!Number.isFinite(q)||q<=0)return {error:'Total deductions must be smaller than the measured area. Check the dimensions.'};
+  return {q,gross,net};
+}
+function setInteriorMeasure(k,value){
+  const W=S.W,m=W.measure;
+  if(k==='unit'&&m.unit!==value){
+    // Convert current inputs on a unit change instead of reinterpreting their values.
+    const f=value==='ft'?1/0.3048:0.3048;
+    for(const key of ['length','width','height','area','deduct']){
+      if(m[key]!==''&&Number.isFinite(+m[key]))m[key]=+(m[key]*(key==='area'||key==='deduct'?f*f:f)).toPrecision(14);
+    }
+  }
+  m[k]=value;
+  const result=measureInterior(m);
+  W.vals.Q=result.q??'';
+  if(k==='mode'||k==='unit'){render();return}
+  const out=$('#interiorArea');
+  if(out)out.textContent=areaSummary(m,result);
+  showRes();
+}
+function areaSummary(m,r){
+  if(r.error)return '';
+  const u=m.unit==='ft'?'sq ft':'sqM';
+  return 'Gross '+qtyDisplay(r.gross)+' '+u+' − '+qtyDisplay(+m.deduct)+' '+u+' = '+qtyDisplay(r.net)+' '+u+(m.unit==='ft'?' · '+qtyDisplay(r.q)+' sqM':'');
+}
+function interiorMeasurePanel(a,W){
+  const m=W.measure??={mode:'area',unit:'m',area:W.vals.Q,length:'',width:'',height:'',count:1,deduct:0};
+  const result=measureInterior(m);
+  W.vals.Q=result.q??'';
+  const paint=a.work==='Internal Paint',polish=a.work==='Polish',room=m.mode==='room';
+  const u=m.unit,area=u==='ft'?'sq ft':'sqM';
+  const modes=[['area','Enter area'],['rect','Length × '+(paint?'height':'width')]];
+  if(paint)modes.push(['room','Four walls of a room']);
+  const field=(key,label)=>`<label>${label}<input id="${key==='area'?'specQ':'measure_'+key}" type="number" min="${key==='count'?1:0}" step="${key==='count'?1:'any'}" inputmode="${key==='count'?'numeric':'decimal'}" value="${esc(m[key])}" oninput="setInteriorMeasure('${key}',this.value)"></label>`;
+  const choice=(key,label,list)=>`<label>${label}${sel('measure_'+key,list,m[key],"setInteriorMeasure('"+key+"',this.value)")}</label>`;
+  const size=m.mode==='area'?field('area','Area ('+area+')'):
+    field('length','Length ('+u+')')+field('width',(paint&&!room?'Height':'Width')+' ('+u+')')+(room?field('height','Height ('+u+')'):'');
+  return `${choice('mode','Measurement',modes)}${choice('unit','Input units',[['m',m.mode==='area'?'Square metres':'Metres'],['ft',m.mode==='area'?'Square feet':'Feet']])}</div>
+    <div class="specFields">${size}${field('count',room?'Identical rooms':polish?'Identical faces':'Identical surfaces')}${field('deduct','Total deductions ('+area+')')}</div>
+    <p class="mu">${room?'Four walls = 2 × (length + width) × height. Excludes the ceiling. ':polish?'Measure the finished faces only. ':''}Enter the combined area of all openings or uncoated parts once. Leave zero if already deducted.</p>
+    <p class="mu" id="interiorArea" aria-live="polite">${areaSummary(m,result)}</p>`;
+}
+
+function specDimensions(a){
+  if(a.u==='sqM')return ['Length (m)','Width or height (m)'];
+  if(a.u!=='CuM')return [];
+  return /Pile$/.test(a.work)?['Diameter (m)','Depth (m)','Number of piles']:['Length (m)','Width (m)','Depth (m)'];
+}
+function updateDims(i,value){
+  const W=S.W;
+  W.dims[i]=value;
+  const v=W.dims.map(Number),pile=/Pile$/.test(AK[W.aid].work);
+  const q=pile?Math.PI*v[0]**2*v[1]*v[2]/4:v.reduce((p,x)=>p*x,1);
+  W.vals.Q=v.every(x=>x>0) && (!pile||Number.isSafeInteger(v[2])) && Number.isFinite(q)?q:'';
+  $('#specQ').value=W.vals.Q;
+  showRes();
+}
+function toggleDims(use){
+  const W=S.W;
+  W.dims=use?specDimensions(AK[W.aid]).map(()=> ''):null;
+  if(use)W.vals.Q='';
+  render();
+}
+function specPanel(a,W){
+  W.invalidRates=new Set();
+  W.priceWeights=splitValues(a.id);
+  const group=specGroup(a);
+  // Switch the type without losing the selected size.
+  const types=[...new Set(group.map(s=>s.kind).filter(Boolean))].map(kind=>
+    group.find(s=>s.kind===kind&&s.size===a.size)||group.find(s=>s.kind===kind));
+  const sizes=group.filter(s=>s.kind===a.kind && s.size);
+  const selector=(label,rows,key)=>rows.length?`<label>${trade===2&&a.work==='Circuit DB MCB Fitting'&&key==='size'?'Rating':label}<select id="spec${label}" onchange="chooseSpec(this.value)">${rows.map(r=>`<option value="${r.id}" ${r[key]===a[key]?'selected':''}>${esc(r[key])}</option>`).join('')}</select></label>`:'';
+  const dims=specDimensions(a);
+  const numeric='type="number" min="0" step="any" inputmode="decimal"';
+  const qtyLabel={sqM:'Area',CuM:'Volume',RMT:'Length',L:'Capacity'}[a.u];
+  return `<div class="spec">
+    <div class="specFields">
+      ${selector('Type',types,'kind')}${selector('Size',sizes,'size')}
+      ${trade===2?mepMeasures(a,W):trade===3?interiorMeasurePanel(a,W):`      <label>${qtyLabel} (${a.u})<input id="specQ" ${numeric} value="${esc(W.vals.Q)}" ${W.dims?'readonly':''} oninput="S.W.vals.Q=this.value;showRes()"></label>
+    </div>
+    ${dims.length?`<label class="dimensionChoice"><input type="checkbox" ${W.dims?'checked':''} onchange="toggleDims(this.checked)"> Calculate ${qtyLabel.toLowerCase()} from dimensions</label>`:''}
+    ${W.dims?`<div class="specFields">${dims.map((label,i)=>`<label>${label}<input ${numeric} value="${esc(W.dims[i])}" oninput="updateDims(${i},this.value)"></label>`).join('')}</div>`:''}
+`}
+    ${a.note?`<p class="mu">${esc(a.note)}</p>`:''}
+    <div class="specRates">
+      <div class="specFields"><label>Rate per ${a.u} (₹)<input id="specUnit" type="number" step="0.01" min="0" inputmode="decimal" value="${displayedRate(a.id)}" oninput="editCalculationRate(this)"></label></div>
+      <details class="basisNote"><summary>Edit cost breakdown</summary>
+        <p class="mu">The unit rate already includes these costs. Changing the rate adjusts them proportionally. Wastage applies only to material.</p>
+        <div class="specFields">${costTypes.map(t=>`<label>${componentLabels[t]}<input id="cost${t}" ${numeric} placeholder="0.00" value="${specPrice(a.id+t)}" oninput="priceSpec('${t}',this)"></label>`).join('')}</div>
+      </details>
+      ${startingRate(a)}
+    </div>
+    <div class="specFields">${a.f.slice(1).map(([k,name])=>`<label>${name} (%)<input id="spec${k}" ${numeric} value="${esc(W.vals[k])}" oninput="S.W.vals['${k}']=this.value;showRes()"></label>`).join('')}</div>
+    <p class="mu">Rates apply to this selection in “${esc(pn(S.cp))}”. Wastage applies to material only.</p>
+  </div>`;
+}
+function missingPanel(p,r){
+  return '<div class="card"><b>Some rates are missing in “'+esc(pn(S.cp))+'”.</b><p>Select the previous rate list or enter the missing rates below. Then return to Estimate.</p>'+
+    r.it.map((item,i)=>{
+      if(!item.miss.length)return '';
+      const legacy=previousSizePicker(i);
+      if(legacy)return `<div class="row">${esc(item.n)}${legacy}<button class="d" onclick="del(${i})">Remove</button></div>`;
+      const id=S.an.find(x=>x.id===p.items[i].a).aid;
+      return `<div class="row"><button onclick="showWork('${id}')">${esc(item.n)}</button><button class="d" onclick="del(${i})">Remove</button></div>`;
+    }).join('')+'</div>';
+}
+
       function tab2() {
         const W = S.W,
           a = AK[W.aid],
           cats = [...new Set(ACT.map((x) => x.c))];
-        return `<div class="card"><b>Step 2 – Find the rate of any work.</b><div class="row" style="margin-top:10px"><div class="f">What work?<select aria-label="What work?" onchange="initW(this.value);render()">${cats
+        const header = `<div class="card"><b>Step 2 – Find the rate of any work.</b><div class="row" style="margin-top:10px"><div class="f">What work?<select aria-label="What work?" onchange="initW(this.value);render()">${cats
           .map(
             (c) =>
-              `<optgroup label="${c}">${ACT.filter((x) => x.c == c)
+              `<optgroup label="${c}">${ACT.filter((x) => x.c == c && (!x.isRateSpec || specGroup(x)[0]===x))
                 .map(
                   (x) =>
-                    `<option value="${x.id}" ${x.id == W.aid ? "selected" : ""}>${x.n}</option>`,
+                    `<option value="${x.id}" ${x.id === W.aid || (x.isRateSpec && x.work === a.work) ? "selected" : ""}>${esc(x.work || x.n)}</option>`,
                 )
                 .join("")}</optgroup>`,
           )
-          .join("")}</select></div></div>
- ${a.customTrade?'<p class="mu">'+esc(a.hint)+'</p>':''}<div class="row">${a.f.map((f) => `<div class="f">${f[1]} (${f[2]})<input type="number" min="0" step="any" aria-label="${esc(f[1])}" value="${esc(W.vals[f[0]])}" oninput="S.W.vals['${f[0]}']=this.value;showRes()"></div>`).join("")}${a.vars
+          .join("")}</select></div></div>`;
+        if(a.quoted)W.invalidQuote=false;
+        if(a.isRateSpec)return header+specPanel(a,W)+'<div id="res" aria-live="polite"></div></div>';
+        return header+`${a.quoted?`<p class="mu">Enter the complete M20 flooring quote including labour, material and overhead. Cost equals length × width × quoted rate. The full amount appears under Other.</p><label class="f">Quoted rate (₹ / sq ft)<input type="number" min="0" step="any" value="${S.rates[S.cp].tremix.v||''}" placeholder="Enter rate" oninput="editTremix(this)"></label>`:''} ${a.customTrade?'<p class="mu">'+esc(a.hint)+'</p>':''}<div class="row">${a.f.map((f) => `<div class="f">${f[1]} (${f[2]})<input type="number" min="0" step="any" aria-label="${esc(f[1])}" value="${esc(W.vals[f[0]])}" oninput="S.W.vals['${f[0]}']=this.value;showRes()"></div>`).join("")}${a.vars
    .filter((v) => !(v.id == "own" && /^Ready/.test(S.W.vars.ct || "")))
    .map(
      (v) =>
@@ -1547,10 +2303,35 @@ nails|Nails|O|LS|25`;
    )
    .join("")}</div><div id="res"></div></div>`;
       }
+      function editTremix(el){
+        const w=S.W;
+        w.invalidQuote=!(+el.value>0 && Number.isFinite(+el.value));
+        if(!w.invalidQuote){
+          const value=+el.value;
+          setRate('tremix',el);
+          w.invalidQuote=S.rates[S.cp].tremix.v!==value;
+        }
+        showRes();
+      }
       function showRes() {
         const W = S.W,
           a = AK[W.aid],
           o = $("#res");
+        if(a.quoted && (W.invalidQuote || !(S.rates[S.cp].tremix.v>0))){
+          W.r=null;o.innerHTML='<p class="mu" role="status">Enter a positive all-inclusive rate per sq ft to calculate Tremix flooring.</p>';return;
+        }
+        if(a.isRateSpec && W.invalidRates?.size){
+          W.r=null; o.innerHTML='<p class="err">'+(W.invalidRates.has('unit')?'Enter a non-negative unit rate with up to two decimal places.':'Check the cost breakdown for invalid entries.')+'</p>';return;
+        }
+        if(trade===2 && W.run){
+          W.vals.Q=mepLength(W.run);
+          if(W.vals.Q===''){W.r=null;o.innerHTML='<p class="err">Enter a positive length and a whole number of runs.</p>';return}
+        }
+        if(trade===3 && W.measure){
+          const area=measureInterior(W.measure);
+          if(area.error){W.r=null;o.innerHTML='<p class="err">'+esc(area.error)+'</p>';return}
+          W.vals.Q=area.q;
+        }
         for (const f of a.f) {
           const v = W.vals[f[0]];
           if (
@@ -1569,11 +2350,14 @@ nails|Nails|O|LS|25`;
             '<div class="err">Your Excel sheet has no data for this work yet, so it cannot be calculated.</div>');
         }
         const r = calc(a, W.vals, W.vars, S.cp);
+        if(a.isRateSpec && r.miss.length){
+          W.r=null; o.innerHTML='<p class="mu" role="status">Enter a rate above zero for this selection to calculate its cost.</p>';return;
+        }
         if (r.miss.length) {
           W.r = null;
           const rm = /^Ready/.test(W.vars.ct || "");
           return (o.innerHTML =
-            `<div class="err">The rate for “${[...new Set(r.miss)][0]}” is not entered yet.</div><div class="row" style="margin-top:10px"><button class="p" onclick="S.rt='${rm ? "RMC" : ""}';setTab(1)">Enter ${rm ? "Ready-mix rates" : "the rate"} in Step 1</button></div>` +
+            `<div class="err">The rate for “${[...new Set(r.miss)][0]}” is not entered yet.</div><div class="row" style="margin-top:10px"><button class="p" onclick="S.rt='${rm ? "M" : ""}';S.q='${rm ? "ready mix" : ""}';setTab(1)">Enter ${rm ? "Ready-mix rates" : "the rate"} in Step 1</button></div>` +
             gradeBox(a, W));
         }
         if (!r.ok || !(r.qty>0) || !Number.isFinite(r.total) || !Number.isFinite(r.unit)){
@@ -1584,10 +2368,10 @@ nails|Nails|O|LS|25`;
         W.r = r;
         const g = ["M", "L", "O"].filter((t) => r.rows.some((x) => x.t == t));
         o.innerHTML =
-          `<div class="stats"><div class="stat"><span>Rate per ${a.u}</span><b>${INR(r.unit)}</b></div><div class="stat main"><span>Total for ${qtyDisplay(r.qty)} ${a.u}</span><b>${INR(r.total)}</b></div></div>
+          `<div class="stats"><div class="stat"><span>Rate per ${a.u}</span><b>${INR(r.unit)}</b></div><div class="stat main"><span>Total for ${qtyDisplay(r.qty)} ${a.u}</span><b>${INR(paise(r.total))}</b></div></div>
   ${a.vars.some(v=>v.id==='own') && !/^Ready/.test(W.vars.ct||'') && W.vars.own==='Owner' ? `<p class="mu" role="status">Owner supplies cement. <b>${INR(r.ded)}</b> deducted after overhead and profit.${r.ded===0?' Check the cement rate in Rates.':''}</p>` : ''}
  <div class="row" style="margin-top:12px"><button class="p" style="font-size:18px;padding:12px 20px" onclick="addW()">+ Add to estimate</button></div>
- <details><summary>Show how it is calculated</summary><div class="tw"><table><tr><th>Item</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr>${g
+ <details><summary>Show how it is calculated</summary>${trade===2?`<p class="mu">Cost = ${qtyDisplay(r.qty)} ${a.u} × [material rate × (1 + ${+W.vals.w} ÷ 100) + labour rate + other rate] × (1 + ${+W.vals.fee} ÷ 100). ${a.u==='Nos.'?'Wastage is a cost allowance and does not change the item count.':'One foot equals 0.3048 metres.'}</p>`:''}${trade===3?`<p class="mu">Cost = net area × [material rate × (1 + ${+W.vals.w} ÷ 100) + labour rate + other rate] × (1 + ${+W.vals.fee} ÷ 100). The unit rate covers the selected finish. Do not multiply by the number of coats.</p>`:''}<div class="tw"><table><tr><th>Item</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr>${g
    .map((t) =>
      r.rows
        .filter((x) => x.t == t)
@@ -1643,7 +2427,7 @@ nails|Nails|O|LS|25`;
         };
         if(a.id==='brk')an.n=a.n+' – '+W.vars.t+' mm, cement by '+W.vars.own;
         an.n=an.n.replace(/\s+–\s*$/,'');
-        if(trade!==1)an.n+=' ('+('w' in W.vals?+W.vals.w+'% waste, ':'')+ +W.vals.fee+'% OHP)';
+        if(a.isRateSpec && (+W.vals.w || +W.vals.fee))an.n+=' ('+('w' in W.vals?+W.vals.w+'% waste, ':'')+ +W.vals.fee+'% OHP)';
         S.an.push(an);
         E().items.push({ a: an.id, q: W.r.qty });
         if(!Number.isFinite(projCalc(E()).total)){
@@ -1660,13 +2444,17 @@ nails|Nails|O|LS|25`;
       function tab3() {
         const p = E(),
           r = projCalc(p);
+        if(r.miss){
+          return missingPanel(p,r);
+        }
         if(r.miss || !Number.isFinite(r.total))return '<div class="card err">Estimate unavailable. Check missing rates and quantities in your rate list.</div>';
         if (!p.items.length)
           return `<div class="card"><b>Step 3 – Your estimate is empty.</b><p>Go to <b>2. Calculate</b>, work out the rate of a job, then press <b>+ Add to estimate</b>. It will appear here.</p><button class="p" onclick="setTab(2)">Go to 2. Calculate</button></div>`;
         return `<div class="card"><b>Step 3 – Your estimate</b> <span class="mu">using “${esc(pn(S.cp))}”</span>${S.added ? `<div class="ok" style="margin-top:10px">✓ Added: ${esc(S.added)}</div>` : ""}
  <div class="stats"><div class="stat main"><span>Grand total</span><b>${INR(r.total)}</b></div><div class="stat"><span>Works in estimate</span><b>${p.items.length}</b></div></div>
- <div class="stats"><div class="stat sm"><span>Materials</span><b>${INR(r.M)}</b></div><div class="stat sm"><span>Labour</span><b>${INR(r.L)}</b></div><div class="stat sm"><span>${trade===1?'Other':'Accessories'}</span><b>${INR(r.O)}</b></div><div class="stat sm"><span>Overhead & profit</span><b>${INR(r.oh)}</b></div></div><div class="tw"><table><tr><th>Work</th><th class="n">Quantity</th><th class="n">Rate</th><th class="n">Amount</th><th></th></tr>${r.it.map((i, x) => `<tr ${S.hl === x ? 'class="hl" id="hl"' : ""}><td>${esc(i.n)}</td><td class="n"><input class="r" type="number" min="0" step="any" aria-label="Quantity for ${esc(i.n)}" value="${i.q}" onchange="qty(${x},this)"> ${i.u}</td><td class="n">${INR(i.rate)}</td><td class="n">${INR(i.amt)}</td><td><button aria-label="Remove ${esc(i.n)}" class="d" onclick="del(${x})">✕</button></td></tr>`).join("")}
+ <div class="stats"><div class="stat sm"><span>Materials</span><b>${INR(r.M)}</b></div><div class="stat sm"><span>Labour</span><b>${INR(r.L)}</b></div><div class="stat sm"><span>Other</span><b>${INR(r.O)}</b></div><div class="stat sm"><span>Overhead & profit</span><b>${INR(r.oh)}</b></div></div><div class="tw"><table><tr><th>Work</th><th class="n">Quantity</th><th class="n">Rate</th><th class="n">Amount</th><th></th></tr>${r.it.map((i, x) => `<tr ${S.hl === x ? 'class="hl" id="hl"' : ""}><td>${esc(i.n)}${previousSizePicker(x)}</td><td class="n"><input class="r" type="number" min="0" step="any" aria-label="Quantity for ${esc(i.n)}" value="${i.q}" onchange="qty(${x},this)"> ${i.u}</td><td class="n">${INR(i.rate)}</td><td class="n">${INR(i.amt)}</td><td><button aria-label="Remove ${esc(i.n)}" class="d" onclick="del(${x})">✕</button></td></tr>`).join("")}
  <tr class="tot"><td colspan="3">Grand total</td><td class="n">${INR(r.total)}</td><td></td></tr></table></div>
+ ${`<p class="mu">Line amounts use the full unit rate and are rounded to paise before summing.${r.rounding?' Cost breakdown rounding adjustment '+INR(r.rounding)+'.':''}</p>`}
  ${r.ded ? `<p class="mu">Cement supplied by owner already deducted: −${INR(-r.ded)}</p>` : ""}
  <div class="row"><button class="p" onclick="printReport()">Print / Save PDF</button><button onclick="expo('p',estData())">Download PDF</button><button onclick="expo('x',estData())">Download Excel</button></div></div>`;
       }
@@ -1690,76 +2478,74 @@ nails|Nails|O|LS|25`;
       }
 const storeKey="rw-main-202612-v1";
 let preventSave=false,prior=null;
-let trade=1, activeKey=storeKey;
-const tradeNames=['','Civil Work','Plumbing Work','Interior Work'],workspaces={};
+let activeKey=storeKey;
+const tradeNames=['','Civil Work','MEP','Interior Work'],workspaces={};
 // Stable item IDs keep saved drafts independent of catalogue order.
-// ID, group, description, unit, material, labour and accessories per unit.
-const starter={
-2:[
-['p15','Water supply','CPVC pipe 15 mm','m',70,42,18],
-['p20','Water supply','CPVC pipe 20 mm','m',95,50,25],
-['p25','Water supply','CPVC pipe 25 mm','m',135,58,32],
-['p32','Water supply','CPVC pipe 32 mm','m',195,65,45],
-['val','Water supply','Ball valve 20 mm','No.',310,110,25],
-['tnk','Water supply','Water tank 1000 L','No.',6500,850,550],
-['s75','Drainage','SWR pipe 75 mm','m',185,75,42],
-['s110','Drainage','SWR pipe 110 mm','m',295,100,60],
-['trap','Drainage','Floor trap with grating','No.',425,220,65],
-['gul','Drainage','Gully trap','No.',620,320,90],
-['tap','Fixtures','Bib tap','No.',650,140,30],
-['ang','Fixtures','Angle valve','No.',410,120,25],
-['shw','Fixtures','Overhead shower with arm','No.',950,200,55],
-['mix','Fixtures','Wall mixer','No.',3400,380,120],
-['bas','Fixtures','Wash basin only','No.',2300,550,320],
-['wc','Fixtures','Western WC with cistern','No.',7800,950,450],
-['sink','Fixtures','Stainless steel sink only','No.',3400,650,280],
-['spr','Fixtures','Health faucet set','No.',820,160,40]
-],
-3:[
-['ceil','Ceilings and walls','Gypsum false ceiling','sq ft',62,32,12],
-['part','Ceilings and walls','Gypsum partition (both faces)','sq ft',98,45,17,'Measure one face of the partition. Rates cover both sides.'],
-['pan','Ceilings and walls','Laminate wall panelling','sq ft',170,82,18],
-['put','Finishes','Wall putty, two coats','sq ft',7,8,1],
-['pri','Finishes','Primer, one coat','sq ft',4,4,1],
-['pnt','Finishes','Emulsion paint, two coats','sq ft',9,8,1,'Measure net painted area once. Primer and putty are separate items.'],
-['wall','Finishes','Wallpaper','sq ft',45,18,5],
-['vin','Flooring','Vinyl flooring','sq ft',72,20,8],
-['lam','Flooring','Laminate flooring','sq ft',110,28,12],
-['sk','Flooring','Skirting','ft',52,24,6],
-['ward','Furniture','Hinged wardrobe','front',960,380,160],
-['slide','Furniture','Sliding wardrobe','front',1100,430,220],
-['tv','Furniture','TV console','front',780,310,100],
-['door','Furniture','Flush door with hardware','No.',4700,1050,850],
-['base','Kitchen','Base cabinets','front',1020,360,175],
-['upper','Kitchen','Wall cabinets','front',920,340,135],
-['top','Kitchen','Granite countertop','sq ft',245,95,25],
-['splash','Kitchen','Backsplash tiles','sq ft',80,45,12]
-]};
+const civilIndex=ACT.map(a=>({id:a.id,n:a.n,c:a.c,section:1,missing:!a.lines}));
+const sectionRows={2:mepRows,3:interiorRows};
+const workIndex=civilIndex.concat(...[2,3].map(section=>sectionRows[section].map(([id,c,work,kind,size])=>({id,n:[work,kind,size].filter(Boolean).join(' – '),c,section}))));
+const workAliases={
+  ...mepAliases,
+  in3:'gypsum ceiling plasterboard',in4:'polyvinyl chloride',in5:'modular ceiling mineral fibre',
+  in16:'royal luxury emulsion',in17:'plastic emulsion',in18:'decorative texture',in19:'epoxy wall coating',
+  in20:'lusture luster',in21:'satin emulsion',in25:'polyurethane wood',in26:'duco wood',in27:'melamine wood',
+
+  brk:'brickwork brick masonry brick masonary',blk:'blockwork aac block masonary',wp:'water proofing brick bat coba',
+  san:'washbasin wc toilet',stl:'rebar tmt bars steel reinforcement',at:'anti skid',vt:'tile',
+  sol:'rubble soling',cv1r14:'antitermite antiterminate treatment',cv2r13:'plum concrete',cv1r10:'poclain excavator',cv1r16:'hard streta',cv5r40:'washbasin',
+};
+function tidyWork(s){
+ return String(s).toLowerCase().replace(/²/g,'2').replace(/×/g,'x').replace(/(\d)\s*x\s*(?=\d)/g,'$1 x ').replace(/(\d)\.(?=\d)/g,'$1decimal')
+   .replace(/[^a-z0-9]+/g,' ').trim().replace(/\bp c c\b/g,'pcc').replace(/\br c c\b/g,'rcc')
+   .replace(/\bmm 2\b|\bsq mm\b/g,'mm2').replace(/\bamps?\b/g,'a').replace(/(\d)\s+(mm2?|a|l)\b/g,'$1$2');
+}
+function hasWords(hay,q){
+ const norm=tidyWork(q);
+ if(!norm)return !q.trim();
+ const text=tidyWork(hay);
+ return norm.split(' ').every(w=>w==='pvc'?text.split(' ').includes('pvc'):/^\d/.test(w)?text.split(' ').some(t=>t.startsWith(w)):text.includes(w)||w.endsWith('s')&&w.length>3&&text.includes(w.slice(0,-1)));
+}
+function workText(w){
+ const aliases=w.section===1&&w.n.startsWith('RCC')?'reinforced cement concrete reinf concrete':'';
+ return [w.n,w.c,tradeNames[w.section],workAliases[w.id]||'',aliases].join(' ');
+}
+function searchWork(query,scope=0){
+ const q=tidyWork(query);
+ if(!q)return [];
+ const score=w=>{const name=tidyWork(w.n);return name===q?0:name.startsWith(q)?1:name.includes(q)?2:3};
+ return workIndex.filter(w=>(!scope||w.section===scope)&&hasWords(workText(w),query)).sort((a,b)=>score(a)-score(b)||a.section-b.section);
+}
+function matchRate(c){
+ if(!S.q.trim())return true;
+ if(c.rmc)return hasWords(c.n+" RMC",S.q);
+ if(c.specId)return hasWords(c.n+" "+workText({...AK[c.specId],section:trade}),S.q);
+ if(trade===1)return hasWords(c.n+' '+(c.n.includes('RCC')?'reinforced cement concrete':/PCC/.test(c.n)?'plain cement concrete':''),S.q);
+ const work=AK[c.k.slice(0,-1)];
+ return hasWords(c.n+' '+workText({...work,section:trade}),S.q);
+}
+function showWork(id){
+ if(!AK[id])return;
+ if(S.W?.aid!==id)initW(id);
+ S.q='';S.rt='';S.ed=null;setTab(2);
+}
+
 function switchTrade(n){
  if(n===trade)return;
  workspaces[trade]={CAT,CK,ACT,AK,S,prior,preventSave,uid};
- trade=n;activeKey=storeKey+['','','-plumbing-v1','-interior-v1'][n];
+ trade=n;activeKey=storeKey+['','','-mep-kushal-v1','-interior-kushal-v1'][n];
  if(workspaces[n]){({CAT,CK,ACT,AK,S,prior,preventSave,uid}=workspaces[n]);return}
- CAT=[];ACT=[];
- for(const [id,c,name,measure,m,l,o,hint] of starter[n]){
-  const front=measure==='front',u=front?'sq ft':measure,each=u==='No.',area=u==='sq ft';
-  for(const [t,label,v] of [['M','Material',m],['L','Labour',l],['O','Accessories',o]])
-   CAT.push({k:id+t,n:name+' · '+label,u,t,v,demo:false});
-  const f=each?[['N','Number of units','No.',1]]:area?
-    [['L',front?'Front width':'Length','ft',front?6:10],['W',front?'Height':'Width / height','ft',front?7:10]]:
-    [['L','Length',u,10]];
-  if(!each)f.push(['w','Material wastage','%',5]);
-  f.push(['fee','Overhead & profit','%',10]);
-  ACT.push({id,c,n:name,u,b:1,vars:[],f,q:v=>each?v.N:area?v.L*v.W:v.L,oh:0,customTrade:true,
-   lines:id+'M:1'+(each?'':'*')+';'+id+'L:1;'+id+'O:1',
-   hint:(hint||(front?'Use front width × height in feet. Measure each cabinet run separately.':each?'Enter a whole number of units.':area?'Use net dimensions in feet.':'Enter the installed length in '+u+'.'))+
-   (each?' No wastage is added.':' Wastage applies only to materials.')+' Overhead and profit apply to the subtotal.'});
- }
- CK=Object.fromEntries(CAT.map(c=>[c.k,c]));AK=Object.fromEntries(ACT.map(a=>[a.id,a]));
- S={cp:'base',profiles:[{id:'base',n:'Sample rates'}],rates:{base:Object.fromEntries(CAT.map(c=>[c.k,{v:c.v,d:''}]))},an:[],pr:[{n:tradeNames[n]+' - Draft estimate',st:'Draft',items:[],pid:'base'}],q:'',rt:'',tab:1};
- uid=1;prior=null;preventSave=false;initW(ACT[0].id);restoreDraft();
+ CAT=[];CK={};ACT=sectionRows[n].map(createWorkSpec);
+ AK=Object.fromEntries(ACT.map(a=>[a.id,a]));
+ const profiles=[{id:'std',n:'Standard Rates'},{id:'res',n:'Residential Project'},{id:'prem',n:'Premium Construction'}];
+ const cp='res';
+ S={cp,profiles,rates:Object.fromEntries(profiles.map(p=>[p.id,mk(c=>p.id==='prem'?money2(c.v*1.12):c.v)])),
+    an:[],pr:[{n:tradeNames[n]+' - Draft estimate',st:'Draft',items:[],pid:cp}],q:'',rt:'',tab:1};
+ uid=1;prior=null;preventSave=false;
+ if(ACT.length){initW(ACT[0].id);restoreDraft();}
 }
-function rateNote(){return trade===1?'Base rates dated 18 Jun 2021. RMC rates dated 22 Dec 2026. Verify before quoting.':'Rates start as illustrative examples. Verify materials, labour and accessories before quoting.'}
+function rateNote(){if(trade===2)return 'MEP · Ahmednagar · PWD 2022–23 and budget estimates. Verify local rates.';
+ if(trade===3)return 'Interior · Ahmednagar city · PWD 2022–23 and estimated rates. Verify local quotes.';
+ return trade===1?'Ahmednagar city · Editable PWD 2022–23 benchmarks and estimates. Original resources from 18 Jun 2021 and RMC from 22 Dec 2026. Check prices before quoting.':''}
 function statusText(s){const el=$('#saving');if(el){el.textContent=s;el.toggleAttribute?.('data-error',/failed|paused|unavailable|will not save/.test(s))}}
 function validateDraft(d){
  const validNumber=v=>(typeof v==='number'||typeof v==='string'&&v.trim()!=='')&&Number.isFinite(+v)&&+v>=0;
@@ -1788,7 +2574,7 @@ function validateDraft(d){
   const snap=Object.fromEntries(CAT.map(c=>[c.k,d.rates[d.cp][c.k].v]));
   const r=calc(a,an.vals,an.vars,S.cp,snap);
   total+=r.unit*item.q;
-  requireValid(r.ok&&Number.isFinite(total)&&Number.isFinite(item.q/q));
+  requireValid((r.ok || ((a.isRateSpec||a.quoted) && r.total===0))&&Number.isFinite(total)&&Number.isFinite(item.q/q));
  }
  for(const id of [...lists,...analyses.keys()])if(id.startsWith('x'))requireValid(+id.slice(1)<d.uid);
 }
@@ -1797,43 +2583,96 @@ window.addEventListener?.('storage',e=>{
   preventSave=true;statusText('Saving paused. Another window changed this draft. Export any unsaved work here, then reload.');
  }
 });
+// Pre-size drafts can contain Glazed Ceramic without a size. Only existing
+// estimates may retain that hidden rate. Never assign them a size automatically.
+const previousDado='cv5r15';
+function upgradeWorkSizes(d){
+  const oldRow=civilSourceRows.find(r=>r[0]===previousDado);
+  const glazed=civilSpecs.filter(a=>a.work===oldRow[2]&&a.kind===oldRow[3]);
+  const hasOld=d.an.some(an=>an.aid===previousDado);
+  if(hasOld&&!AK[previousDado]){
+    const item=createWorkSpec(oldRow);
+    AK[item.id]=item;
+    for(const t of costTypes)CK[item.id+t].demo=true;
+  }
+  for(const p of d.profiles){
+    const rates=d.rates[p.id];
+    rates.tremix ??= {v:0,d:''};
+    const old=costTypes.map(t=>rates[previousDado+t]);
+    const copyOld=old.every(x=>x!=null)&&
+      (d.ahmednagarRates || old.some(x=>x.v!==0||x.d) || hasOld);
+    for(const a of glazed)for(const t of costTypes){
+      const k=a.id+t;
+      if(Object.hasOwn(rates,k))continue;
+      const val=CK[k].v;
+      rates[k]=copyOld?{...rates[previousDado+t]}:{v:p.id==='prem'?money2(val*1.12):val,d:''};
+    }
+    if(!hasOld)for(const t of costTypes)delete rates[previousDado+t];
+  }
+}
+function previousSizePicker(index){
+  if(trade!==1||!AK[previousDado])return '';
+  const an=S.an.find(x=>x.id===E().items[index]?.a);
+  if(an?.aid!==previousDado)return '';
+  const old=AK[previousDado];
+  const choices=specGroup(old).filter(a=>a.kind===old.kind);
+  return `<label class="f oldSize">Earlier estimate · size unrecorded
+    <select aria-label="Select the actual glazed tile size for line ${index+1}" onchange="assignPreviousSize(${index},this.value)">
+    <option value="">Keep original rate</option>
+    ${choices.map(a=>`<option value="${a.id}">${esc(a.size)} · ${INR(displayedRate(a.id))}/sqM</option>`).join('')}</select></label>`;
+}
+function assignPreviousSize(index,id){
+  const an=S.an.find(x=>x.id===E().items[index]?.a),a=AK[id],old=AK[previousDado];
+  if(!old||an?.aid!==previousDado||!a?.size||a.work!==old.work||a.kind!==old.kind)return;
+  const price=calc(a,an.vals,an.vars,S.cp);
+  if(!price.ok||!Number.isFinite(price.unit*E().items[index].q)){
+    render();toast('Set a valid rate for this size in Rates first.');return;
+  }
+  const total=INR(price.unit*E().items[index].q);
+  if(!confirm('Use '+a.size+' and its current rate for this line? The new line total will be '+total+'.'))return render();
+  const before={aid:an.aid,n:an.n};
+  an.aid=id;
+  an.n=a.n+((+an.vals.w||+an.vals.fee)?' ('+ +an.vals.w+'% waste, '+ +an.vals.fee+'% OHP)':'');
+  if(!Number.isFinite(projCalc(E()).total)){Object.assign(an,before);toast('Amount is too large. Check the rate.')}
+  render();
+}
+
 function restoreDraft(){
   try {
     prior=localStorage.getItem(activeKey);
     if(prior===null)return;
     const d=JSON.parse(prior);
+    // Migrate untouched, undated blanks together. Never fill individual components
+    // beside a client's own all-inclusive price or overwrite saved zero rates.
+    const beforeCityRates=!d.ahmednagarRates;
+    if(trade===1)upgradeWorkSizes(d);
+    if(trade===1)for(const p of d.profiles){
+      const rates=d.rates[p.id];
+      if(beforeCityRates)for(const a of civilSpecs){
+        const keys=['M','L','O'].map(t=>a.id+t);
+        const seed=keys.every(k=>!Object.hasOwn(rates,k) || (rates[k]?.v===0 && rates[k].d==="")) &&
+          !d.an.some(entry=>entry.aid===a.id && entry.pid===p.id);
+        for(const key of keys){
+          if(seed)rates[key]={v:p.id==='prem'?money2(CK[key].v*1.12):CK[key].v,d:''};
+          else if(!Object.hasOwn(rates,key))rates[key]={v:0,d:''};
+        }
+      }
+    }
     validateDraft(d);
     Object.assign(S,{profiles:d.profiles,cp:d.cp,rates:d.rates,an:d.an,tab:d.items.length?3:1});
     S.pr[0].items=d.items;uid=d.uid;
   }catch(e){preventSave=true;statusText('Local storage unavailable or draft unreadable. Changes will not be saved.');}
 }
 function persist(){
+  if(!ACT.length)return;
   if(preventSave){statusText('Saving paused. Stored data is unavailable, invalid or changed elsewhere. Export unsaved work before reloading.');return;}
   try{
     const items=E().items;
-    const d=JSON.stringify({profiles:S.profiles,cp:S.cp,rates:S.rates,an:S.an.filter(a=>items.some(i=>i.a===a.id)),items,uid});
+    const d=JSON.stringify({ahmednagarRates:1,profiles:S.profiles,cp:S.cp,rates:S.rates,an:S.an.filter(a=>items.some(i=>i.a===a.id)),items,uid});
     if(localStorage.getItem(activeKey)!==prior){preventSave=true;statusText('Another window changed the draft. Reload to see it. Further edits here will not save.');return;}
     if(d!==prior){localStorage.setItem(activeKey,d);prior=d;}
     statusText('Rates and draft saved in this browser only');
   }catch(e){statusText('Save failed. Keep this window open and print your draft.');}
-}
-function installHelp(){
-  const el=$('#mode');
-  if(location.protocol==='file:'){el.hidden=true;return;}
-  if(!('serviceWorker' in navigator)){el.textContent='Offline launch unavailable';return;}
-  navigator.serviceWorker.register('./sw.js').then(reg=>{
-    function showState(){
-      if(reg.waiting)el.textContent='Update ready. Close all RateWise windows, then reopen.';
-      else if(reg.active)el.textContent='Offline launch ready';
-    }
-    function watch(){reg.installing?.addEventListener('statechange',showState);showState()}
-    reg.addEventListener('updatefound',watch);watch();
-    return navigator.serviceWorker.ready.then(showState);
-  }).catch(()=>{el.textContent='Offline setup failed. Keep the launcher open.';});
-  window.addEventListener('beforeinstallprompt',ev=>{
-    ev.preventDefault();const button=$('#install');button.hidden=false;
-    button.onclick=async()=>{button.hidden=true;try{await ev.prompt()}catch{el.textContent='Use the browser menu to install RateWise.'}};
-  });
 }
 function prepareReport(){
  const report=$('#report');
@@ -1842,7 +2681,7 @@ function prepareReport(){
  if($('#workspace')?.hidden||!E().items.length){report.innerHTML='<p>Open a work section with estimate items to print.</p>';return false}
  const d=estData();if(!d){report.innerHTML='<p>Check all estimate quantities and rates before printing.</p>';return false}
  const line=(values,tag='td')=>'<tr>'+values.map(v=>'<'+tag+'>'+esc(v)+'</'+tag+'>').join('')+'</tr>';
- $('#report').innerHTML='<h1>RateWise / '+tradeNames[trade]+' / Draft estimate</h1><p>'+rateNote()+'</p><p>'+esc(pn(S.cp))+' — '+esc(today())+'</p><table>'+line(d.head,'th')+d.rows.map(r=>line(r)).join('')+'</table><br><table>'+d.tot.map(r=>line(r)).join('')+'</table>';
+ $('#report').innerHTML='<h1>RateWise / '+tradeNames[trade]+' / Draft estimate</h1><p>'+rateNote()+'</p><p>'+esc(pn(S.cp))+' — '+esc(today())+'</p><table>'+line(d.head,'th')+d.rows.map(r=>line([r[0],r[1],qtyDisplay(r[2]),r[3],paise(r[4]),r[5]])).join('')+'</table><br><table>'+d.tot.map(r=>line(r)).join('')+'</table>';
  return true;
 }
 function printReport(){if(prepareReport())window.print()}
@@ -1850,7 +2689,7 @@ window.addEventListener?.('beforeprint',prepareReport);
 window.addEventListener?.('afterprint',()=>{const report=$('#report');if(report)report.innerHTML=''});
 restoreDraft();
 render();
-installHelp();
+
     </script>
   <script>
 (()=>{
@@ -1864,7 +2703,55 @@ const descriptions=['Bungalow exterior','Concrete columns and slabs','Plumbing a
 let mode=0,playing=false,anim=0
 photo.src=shots[0]
 const home=$('main'),workspace=$('#workspace'),app=$('#app'),pending=$('#pending')
-const names=['','Civil Work','Plumbing Work','Interior Work']
+const names=tradeNames
+function wireFinder(prefix){
+ const root=$('#'+prefix+'Finder'),input=$('#'+prefix+'Query'),results=$('#'+prefix+'Results'),status=$('#'+prefix+'Count');
+ let rows=[],index=-1;
+ function close(clear=false){
+  results.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');index=-1;
+  if(clear){input.value='';status.textContent='';rows=[]}
+ }
+ function mark(n){
+  const options=results.querySelectorAll('[role=option]');
+  if(!options.length)return;
+  if(options[index])options[index].setAttribute('aria-selected','false');
+  index=(n+rows.length)%rows.length;
+  const hit=options[index];hit.setAttribute('aria-selected','true');input.setAttribute('aria-activedescendant',hit.id);
+  hit.scrollIntoView({block:'nearest'});
+ }
+ function draw(){
+  if(!input.value.trim()){close(true);return}
+  rows=searchWork(input.value,trade);index=-1;
+  input.removeAttribute('aria-activedescendant');
+  status.textContent=rows.length+' matching work items';
+  results.innerHTML=rows.map((w,j)=>'<div role="option" id="'+prefix+'Hit'+j+'" data-hit="'+j+'" aria-selected="false"><div><b>'+esc(w.n)+'</b><small>'+esc(tradeNames[w.section])+' · '+esc(w.c)+(w.missing?' · Rates unavailable':'')+'</small></div><i aria-hidden="true">↗</i></div>').join('')||'<div class="noHit">No matching work. Try a shorter name or clear the search.</div>';
+  results.hidden=false;results.scrollTop=0;input.setAttribute('aria-expanded','true');
+ }
+ function pick(j){
+  const w=rows[j];if(!w||playing)return;
+  close(true);input.blur();
+  showWork(w.id);
+  const select=$('#app select[aria-label="What work?"]');
+  select?.focus({preventScroll:true});select?.scrollIntoView({block:'nearest'});
+ }
+ input.addEventListener('input',draw);
+ input.addEventListener('focus',()=>{if(input.value)draw()});
+ input.addEventListener('keydown',e=>{
+  if(e.isComposing)return;
+  if(e.key==='Escape'){e.preventDefault();close(true);return}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+   e.preventDefault();if(results.hidden)draw();
+   if(rows.length)mark(index===-1?(e.key==='ArrowUp'?rows.length-1:0):index+(e.key==='ArrowUp'?-1:1));
+  }else if(e.key==='Enter'&&!results.hidden){e.preventDefault();pick(index<0?0:index)}
+ });
+ results.addEventListener('mousedown',e=>e.preventDefault());
+ results.addEventListener('click',e=>{const row=e.target.closest('[data-hit]');if(row)pick(+row.dataset.hit)});
+ document.addEventListener('pointerdown',e=>{if(!root.contains(e.target))close()});
+ document.addEventListener('focusin',e=>{if(!root.contains(e.target))close()});
+ return ()=>close(true);
+}
+const resetSection=wireFinder('section');
+
 function preview(n){
  if(playing||mode===n)return
  mode=n
@@ -1873,11 +2760,18 @@ function preview(n){
 }
 function route(n){
  if(playing)return
+ resetSection();
+ if(n){
+  $('#sectionFinder').hidden=!workIndex.some(w=>w.section===n)
+  const search=$('#sectionQuery')
+  search.placeholder=['','Search Civil, e.g. RCC','Search MEP, e.g. valve or MCB','Search Interior'][n]
+  search.setAttribute('aria-label','Search work in '+tradeNames[n])
+ }
  const old=Number(workspace.dataset.trade)||0
  workspace.dataset.trade=n
  home.hidden=!!n;workspace.hidden=!n
  app.hidden=!n;pending.hidden=true
- $('#mode').hidden=!n||location.protocol==='file:'
+ $('#mode').hidden=true
  $('#toast').style.display='none'
  document.title=n?names[n]+' · RateWise':'RateWise'
  if(n){switchTrade(n);S.ed=null;render()
@@ -1895,7 +2789,7 @@ buttons.forEach((button,i)=>{
  button.addEventListener('blur',()=>preview(0))
  button.addEventListener('click',()=>{
   if(playing)return
-  history.pushState({trade:i+1},'','#'+['civil','plumbing','interior'][i])
+  history.pushState({trade:i+1},'','#'+['civil','mep','interior'][i])
   route(i+1)
  })
 })
@@ -2109,6 +3003,60 @@ document.addEventListener('visibilitychange',()=>{last=null})
 window.addEventListener('resize',()=>{if(playing)paintSequence()})
 if(reduce)reveal();else try{showIntro()}catch{skipBrokenIntro()}
 
+})();
+</script><script>
+(()=>{
+ if(typeof navigator==='undefined')return;
+ const install=document.getElementById('install'),status=document.getElementById('offlineState');
+ const mode=window.matchMedia('(display-mode: standalone)');
+ const installed=()=>mode.matches||navigator.standalone===true;
+ const hide=()=>{install.hidden=true};
+ if(installed())hide();
+ mode.addEventListener?.('change',()=>install.hidden=installed());
+ let offer;
+ window.addEventListener('beforeinstallprompt',e=>{
+   e.preventDefault();offer=e;
+   if(!installed())install.hidden=false;
+ });
+ window.addEventListener('appinstalled',()=>{offer=null;hide()});
+ function message(text){status.textContent=text}
+ install.addEventListener('click',async()=>{
+   if(offer){
+     const prompt=offer;offer=null;
+     try{await prompt.prompt();if((await prompt.userChoice).outcome==='accepted')hide();return}catch{}
+   }
+   if(location.protocol==='file:'){alert('Extract the folder and run Start RateWise.cmd to install. Opening the HTML file directly only previews the app.');return}
+   alert(/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?
+     'In Safari, choose Share → Add to Home Screen. Enable Open as Web App if shown, then tap Add.':
+     'In Edge or Chrome, use the install icon in the address bar or choose Install app from the browser menu. On Android, look under Add to Home screen. If unavailable, check the app is not already installed and try again after offline setup finishes.');
+ });
+ if(location.protocol==='file:'){message('Preview only');return}
+ if(!window.isSecureContext||!('serviceWorker' in navigator)){message('Offline unavailable');return}
+ message('Preparing offline…');
+ const start=async()=>{
+   try{
+     const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+     let update=false,ready=false,failed=false;
+     function refresh(){
+       message(update?'Reopen to update':failed?'Offline setup failed':ready?(navigator.onLine?'Offline ready':'Offline'):'Preparing offline…');
+     }
+     function observe(){
+       const w=reg.installing;
+       if(!w)return;
+       w.addEventListener('statechange',()=>{
+         if(w.state==='installed'&&reg.active)update=true;
+         if(w.state==='redundant'&&!reg.active)failed=true;
+         refresh();
+       });
+     }
+     update=!!reg.waiting;observe();reg.addEventListener('updatefound',observe);
+     if(!reg.active&&!reg.installing&&!reg.waiting)throw Error('Install failed');
+     await navigator.serviceWorker.ready;
+     ready=true;refresh();
+     window.addEventListener('online',refresh);window.addEventListener('offline',refresh);
+   }catch{message('Offline unavailable')}
+ };
+ start();
 })();
 </script></body>
 </html>

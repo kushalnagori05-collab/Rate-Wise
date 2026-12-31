@@ -1,104 +1,40 @@
-RATEWISE | VERSION 7
-Export a copy of important drafts first. Close old app and launcher windows.
-Extract into a new folder and run Start RateWise.cmd in the same browser
-profile. If the old screen appears, close all RateWise windows after setup,
-then reopen. Do not clear site data.
-Check Civil Work > Calculate > Brick Masonry > Owner. The amount deducted
-appears below Total. Saved Owner rows recalculate automatically. Re-export
-old PDFs and spreadsheets. Changing Calculate does not edit an existing
-estimate row. Remove and add it again to change its supplier.
+RateWise   /   Civil · MEP · Interior
 
-RATEWISE | UPDATED APPLICATION
+INSTALL ON WINDOWS
+1. Right-click the ZIP, choose Extract All and open the extracted folder.
+2. Install Node.js LTS from https://nodejs.org/ if you do not have it.
+3. Double-click Start RateWise.cmd. Keep the window open for setup.
+4. In Edge or Chrome open http://127.0.0.1:49328/ if it did not open automatically.
+5. Wait for “Offline ready” and choose “Install app”. Confirm in the browser.
+6. Open the new RateWise shortcut. Close the launcher and reopen the shortcut
+   to check offline access on your computer. Keep this folder to restart the
+   server if browser storage is cleared or you need to update.
 
-Open the app and let the construction animation finish. If your device
-uses reduced motion, the home screen opens directly.
+Opening app/index.html directly only previews RateWise. To install on a Mac
+or Linux PC, run node server.cjs in this folder and open the same address
+in a browser with PWA installation support.
 
-Choose Civil Work, Plumbing Work or Interior Work. Each has its own
-rate lists and draft. Use Home to switch sections.
-1. Rates - replace sample prices with supplier and installer quotes in INR.
-2. Calculate - choose work and check dimensions, waste and overhead.
-3. Estimate - add items and export a separate PDF or Excel file per trade.
+YOUR WORK
+Rates and drafts are saved on this device in the current browser profile
+for this address. Data entered in a standalone HTML file, another browser,
+a phone or another site will not automatically move here. Keep your previous
+copy and export important estimates before switching or clearing site data.
+Excel and PDF exports are reports, not restorable backups. Internet access
+is needed for external pricing references. Verify quotations before use.
 
-Plumbing and Interior contain illustrative allowances, not market prices.
-Material, labour and accessories are per installed unit. Accessories cover
-small fittings or hardware. Check their scope to avoid double counting.
-Lengths use metres for pipes and feet for skirting. Areas use square feet.
-Measure cabinet fronts by width x height. Count fixtures as whole units.
-The editable 5% waste applies to measured materials only. The default
-10% overhead and profit (OHP) applies to the subtotal including waste.
-No separate tax, transport or demolition charges are added to these trades.
+MOBILE AND HOSTING
+The launcher is private to this computer. It does not publish the app.
+For phone installation, serve the contents of app/ on a protected HTTPS site.
+Set up approved email access before sharing. This build has no cloud sync
+or sign-in. Installed copies can work offline so only use trusted devices.
+On Android, open the hosted address in Chrome and choose Install app.
+On iPhone, open it in Safari, select Share, then Add to Home Screen.
+Enable Open as Web App if offered. Open the installed app once online
+and wait for Offline ready.
 
-UPDATING THE PREVIOUS MAIN VERSION
-Export any important estimates first. On Windows, close all RateWise
-tabs and the old launcher. Extract this ZIP into a fresh folder and run
-Start RateWise.cmd. Keep the same browser profile and local address.
-If the old screen appears, close all app tabs and reopen after the new
-service worker finishes installing. Do not clear browser storage.
-
-For an existing private Worker, verify the email and access policy,
-replace the code on the same protected address and deploy. Keep the
-same authorised email to retain that browser's draft. Never share the
-local HTML or ZIP with clients if sign-in is required.
-
-RATEWISE | MAIN PROJECT
-
-Keep this ZIP on your computer. It contains an offline copy with no login.
-To give one client access, use the separate Cloudflare file and share only
-the protected web link. The Cloudflare version needs internet access.
-
-TRY IT ON WINDOWS
-
-1. Right-click the ZIP, select Extract All and open the extracted folder.
-2. Double-click Start RateWise.cmd. Keep the black window open during setup.
-   If the browser opens a file instead of a local address, install Node.js LTS from https://nodejs.org/
-   for the local server. Close the preview and run Start RateWise.cmd again.
-3. Edge should open. If needed, open http://127.0.0.1:49328/ in Edge or Chrome
-   on this same PC. The address works only on this computer.
-4. Wait for "Offline launch ready". Select Install RateWise if offered or
-   use the browser's install option. Close the app and launcher, then reopen
-   the app from its installed icon to check it. If browser data gets cleared,
-   run the launcher again.
-
-GIVE ONE CLIENT ACCESS ON A PHONE OR COMPUTER
-
-1. Download RateWise-Checked-Cloudflare.txt separately. Open it in Notepad.
-   On line 1 replace client@example.com with the client's exact email address.
-   Keep the quotes. Save the file. The placeholder blocks all access.
-2. Use a fresh Hello World Worker with no static assets in Cloudflare
-   Workers & Pages. A suggested name is ratewise-main. Use a different
-   address from the earlier trial so old offline files cannot load here.
-3. In Zero Trust enable One-time PIN as a login method. Create an Allow
-   policy with Include > Emails and only the client's exact email.
-   Avoid Everyone, Bypass or additional broad Allow policies.
-4. In Workers & Pages open this Worker, then Access > Protect this Worker
-   behind Access > All traffic. Select the email policy and Apply Access.
-   This covers the main link and preview links.
-5. Open Edit code. Replace the starter code with everything from the edited
-   TXT file, then select Deploy. No extra assets or ZIP upload are needed.
-6. Open the live HTTPS link in a private window. You should see a login
-   screen. Check that an unapproved address cannot open the app.
-   Have the client confirm access using their own emailed PIN. Keep PINs
-   private. Your own email will be blocked if it is not the approved one.
-7. After login, on Android use Chrome's menu and Add to Home screen or
-   Install app. On iPhone use Safari > Share > Add to Home Screen. If
-   asked, select Open as Web App. Sign in again if prompted.
-8. If an older version is still online, protect it or take it offline too.
-   Cloudflare cannot revoke a downloaded local copy or an exported file.
-
-SAVING YOUR WORK
-
-Each browser or installed app keeps its own rate lists and one draft per trade.
-The Windows preview, local installation and private site have separate
-storage. No device sync or cloud backup is included. Use a personal device.
-Signing out leaves the draft on the device. Clearing site data can erase it.
-Export important estimates to PDF or Excel before switching devices.
-For names in other scripts, use Print / Save PDF for full font support.
-
-Check rates before quoting. The original file has base prices dated
-18 June 2021 and ready-mix prices dated 22 December 2026. Wastage is
-included where specified by the original formulas. Tremix Flooring has
-no calculation data in the original file and remains unavailable.
-
-Cloudflare setup reference
-https://developers.cloudflare.com/workers/configuration/cloudflare-access/
-https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/one-time-pin/
+UPDATES
+For future builds, change the version in app/sw.js whenever app files change.
+Keep the same address and browser profile to retain local drafts.
+Close old RateWise windows and stop the previous launcher before starting
+the new one. If you see an older version, close all RateWise windows after
+the update downloads and reopen while the new launcher is running.
